@@ -40,7 +40,8 @@ textarea{min-height:64px;resize:vertical}label{display:block;font-size:12.5px;co
 .empty{color:var(--mute);padding:20px;text-align:center;border:1px dashed var(--line)}
 .chk{display:flex;flex-wrap:wrap;gap:6px 14px}.chk label{display:flex;gap:6px;align-items:center;color:var(--ink);margin:4px 0}.chk input{width:18px;min-height:18px;accent-color:var(--gold)}
 a{color:var(--gold2)}
-@media(max-width:700px){header{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}header nav{margin-left:0}}
+.irow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr) auto;align-items:end;gap:0 8px;border-top:1px solid var(--line);margin-top:8px}
+@media(max-width:700px){.irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.irow>div:first-child{grid-column:1/-1}header{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}header nav{margin-left:0}}
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ function login(){$("#app").innerHTML=`<div class="login"><h1 style="font-size:28
  const go=async()=>{try{const r=await fetch(API+"/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:$("#pin").value})});const j=await r.json();
   if(!r.ok)throw new Error(j.error);token=j.token;sessionStorage.setItem("rl_tok",token);await load();draw()}catch(e){$("#le").textContent=e.message==="Wrong PIN"?"Wrong PIN.":"Can't reach the server. Try again."}};
  $("#in").onclick=go;$("#pin").onkeydown=e=>{if(e.key==="Enter")go()};$("#pin").focus()}
-const TABS=[["dash","Dashboard"],["bookings","Bookings"],["inq","Inquiries"],["menu","Spa Menu"],["packages","Packages"],["staff","Staff"],["tiers","Membership"],["events","Events"],["hours","Hours & Booking"]];
+const TABS=[["dash","Dashboard"],["bookings","Bookings"],["inq","Inquiries"],["menu","Spa & Shine"],["drinks","Drink Menu"],["cigars","Cigar List"],["pairings","Pairings"],["events","Events"],["tiers","Membership"],["shop","Shop"],["staff","Staff"],["hours","Hours & Contact"]];
 function shell(inner){return `<header><h1>Rustic Leaf Admin</h1><nav>${TABS.map(([k,l])=>`<button class="tab" data-v="${k}" aria-current="${view===k}">${l}</button>`).join("")}<a class="tab" style="display:inline-flex;align-items:center;text-decoration:none" href="./" target="_blank">View site</a><button class="tab" id="out">Sign out</button></nav></header><main>${inner}</main>`}
 function bcard(b){const svc=(b.services||[]).map(s=>esc(s.n)).join(", "),pros=Object.values(b.pros||{}).map(esc).join(", ");
  return `<div class="card"><div class="top"><h3>${esc(b.name)}</h3><span class="when">${dstr(b.date)} · ${esc(b.time)}</span></div>
@@ -88,54 +89,65 @@ function inq(){const emails=I.filter(i=>i.kind==="list").map(i=>i.contact);
  <div>${esc(i.name)} ${esc(i.contact)}</div>${i.message?`<div class="meta">${esc(i.message)}</div>`:""}<div class="acts"><button class="btn sm" data-ih="${i.id}" data-to="${!i.handled}">${i.handled?"Mark new":"Mark handled"}</button>${i.handled?'<span class="pill s-confirmed">HANDLED</span>':'<span class="pill s-requested">NEW</span>'}</div></div>`).join("")}</div>`:'<p class="empty">No inquiries yet.</p>'}`}
 /* ---- content editors ---- */
 const F=(lab,key,val,type="text",o="")=>`<div><label>${lab}</label>${type==="area"?`<textarea data-k="${key}">${esc(val)}</textarea>`:`<input type="${type}" data-k="${key}" value="${esc(val)}" ${o}>`}</div>`;
-const TYPES=[["barber","Barber"],["nails","Hands & Feet tech"],["shine","Shoe shine"]];
+const TYPES=[["barber","Barber"],["nails","Hands & Feet tech"],["shine","Shoe shine"],["addon","Add-on (goes with another service)"]];
+const CATS=["Barber & Grooming","Hand & Foot Care","Add-ons","Shoe Shine"];
 const ED={
- menu:{key:"services",title:"Spa Menu",blank:()=>({id:"svc"+Date.now().toString(36),c:"Barber",n:"New service",d:"",g:0,m:0,t:30,k:"barber"}),
-  row:(s,i)=>`<div class="grid2">${F("Service name",`${i}.n`,s.n)}${F("Category (menu tab)",`${i}.c`,s.c)}</div>${F("Description",`${i}.d`,s.d,"area")}
-  <div class="grid3">${F("Guest price $",`${i}.g`,s.g,"number","min=0")}${F("Member price $",`${i}.m`,s.m,"number","min=0")}${F("Minutes",`${i}.t`,s.t,"number","min=5 step=5")}</div>
-  <label>Booked with</label><select data-k="${i}.k">${TYPES.map(([v,l])=>`<option value="${v}" ${s.k===v?"selected":""}>${l}</option>`).join("")}</select>`,name:s=>s.n},
- packages:{key:"packages",title:"Packages",blank:()=>({n:"New package",p:0,d:"",ids:[]}),
-  row:(p,i)=>`<div class="grid2">${F("Package name",`${i}.n`,p.n)}${F("Price $",`${i}.p`,p.p,"number","min=0")}</div>${F("Description",`${i}.d`,p.d,"area")}
-  <label>Services included (pre-filled when a guest taps Book This)</label><div class="chk">${(C.services||[]).map(s=>`<label><input type="checkbox" data-ids="${i}" value="${esc(s.id)}" ${(p.ids||[]).includes(s.id)?"checked":""}>${esc(s.n)}</label>`).join("")}</div>`,name:p=>p.n},
- tiers:{key:"tiers",title:"Membership",blank:()=>({n:"New tier",p:0,f:[]}),
-  row:(t,i)=>`<div class="grid2">${F("Tier name",`${i}.n`,t.n)}${F("Price $ / month",`${i}.p`,t.p,"number","min=0")}</div>${F("Perks (one per line)",`${i}.f`,(t.f||[]).join("\n"),"area")}
-  <div class="chk"><label><input type="checkbox" data-flag="${i}" ${t.b?"checked":""}> Mark as Most Popular</label></div>`,name:t=>t.n},
+ menu:{key:"services",title:"Spa & Shine Menu",blank:()=>({id:"svc"+Date.now().toString(36),c:"Barber & Grooming",n:"New service",d:"",g:0,t:30,k:"barber"}),
+  row:(s,i)=>`<div class="grid2">${F("Service name",`${i}.n`,s.n)}<div><label>Menu section</label><select data-k="${i}.c">${[...new Set(CATS.concat(s.c||[]))].map(c=>`<option ${s.c===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div></div>${F("Description",`${i}.d`,s.d,"area")}
+  <div class="grid3">${F("Cash price $",`${i}.g`,s.g,"number","min=0")}${F("Minutes",`${i}.t`,s.t,"number","min=5 step=5")}<div><label>Booked with</label><select data-k="${i}.k">${TYPES.map(([v,l])=>`<option value="${v}" ${s.k===v?"selected":""}>${l}</option>`).join("")}</select></div></div>`,name:s=>`${s.n} · $${s.g}`},
+ pairings:{key:"pairings",title:"House Pairings",blank:()=>({cigar:"",pour:"",why:""}),
+  row:(x,i)=>`<div class="grid2">${F("Cigar",`${i}.cigar`,x.cigar)}${F("Pour",`${i}.pour`,x.pour)}</div>${F("Why it works (one line)",`${i}.why`,x.why)}`,name:x=>`${x.cigar||"New"} + ${x.pour||"…"}`},
+ tiers:{key:"tiers",title:"Membership Tiers",blank:()=>({n:"New tier",p:0,f:[]}),
+  row:(t,i)=>`<div class="grid2">${F("Tier name",`${i}.n`,t.n)}${F("Price $ / month",`${i}.p`,t.p,"number","min=0")}</div>${F("Perks (one per line)",`${i}.f`,(t.f||[]).join("\n"),"area")}`,name:t=>t.n,help:"Leave empty while memberships are coming soon; the site then shows the founding-list sign-up."},
  events:{key:"events",title:"Events",blank:()=>({w:"",t:"New event",d:""}),
-  row:(e,i)=>`<div class="grid2">${F("When (e.g. THURSDAYS · 7 PM)",`${i}.w`,e.w)}${F("Event name",`${i}.t`,e.t)}</div>${F("Description",`${i}.d`,e.d,"area")}`,name:e=>e.t}
+  row:(e,i)=>`<div class="grid2">${F("When (e.g. THURSDAY DEC 12 · 7 PM)",`${i}.w`,e.w)}${F("Event name",`${i}.t`,e.t)}</div>${F("Description",`${i}.d`,e.d,"area")}`,name:e=>e.t,help:"When there are no events, the site shows a \"coming soon\" note."},
+ shop:{key:"shop",title:"Shop",blank:()=>({n:"New item",p:"$0",o:"",d:""}),
+  row:(g,i)=>`<div class="grid3">${F("Item",`${i}.n`,g.n)}${F("Price (e.g. $32 or $14 – $48)",`${i}.p`,g.p)}${F("Options (sizes, packs)",`${i}.o`,g.o)}</div>${F("Description",`${i}.d`,g.d,"area")}`,name:g=>`${g.n} · ${g.p}`}
 };
+const NUM=["g","t"];
 function editor(kind){const e=ED[kind];if(!draft)draft=JSON.parse(JSON.stringify(C[e.key]||[]));
- return `<div class="bar"><h2 style="margin:0">${e.title}</h2><span style="flex:1"></span><button class="btn" id="add">+ Add</button></div>
+ return `<div class="bar"><h2 style="margin:0">${e.title}</h2><span style="flex:1"></span><button class="btn" id="add">+ Add</button></div>${e.help?`<p style="color:var(--mute);margin-top:0">${e.help}</p>`:""}
  ${draft.length?draft.map((x,i)=>`<div class="ed" data-i="${i}"><div class="hd"><h3>${esc(e.name(x))}</h3><span><button class="btn sm" data-mv="${i}" data-d="-1" ${i?"":"disabled"} aria-label="Move up">↑</button> <button class="btn sm" data-mv="${i}" data-d="1" ${i<draft.length-1?"":"disabled"} aria-label="Move down">↓</button> <button class="btn sm bad" data-del="${i}">Remove</button></span></div>${e.row(x,i)}</div>`).join(""):'<p class="empty">Nothing yet — tap Add.</p>'}
  <div class="save"><button class="btn gold" id="sv">Save ${e.title}</button><button class="btn" id="rv">Discard changes</button><span id="sm" class="msg"></span></div>`}
+/* grouped menus (drinks, cigars): sections with items; open one section at a time to keep it light */
+const GM={drinks:{key:"drinks",title:"Drink Menu",note:"Price can be a range, e.g. $9 – $16 for pour to double."},cigars:{key:"cigars",title:"Cigar List",note:"One section per maker. Note is the size (6 x 52) or \"Box\"."}};let openG=0;
+function grouped(kind){const g=GM[kind];if(!draft)draft=JSON.parse(JSON.stringify(C[g.key]||[]));
+ return `<div class="bar"><h2 style="margin:0">${g.title}</h2><span style="flex:1"></span><button class="btn" id="gadd">+ Add section</button></div><p style="color:var(--mute);margin-top:0">${g.note} Tap a section to edit it.</p>
+ ${draft.map((grp,gi)=>`<div class="ed"><div class="hd"><button class="btn sm" data-og="${gi}" style="flex:1;text-align:left;justify-content:flex-start">${gi===openG?"▾":"▸"} ${esc(grp.c)} <span style="color:var(--mute);font-weight:400">· ${grp.items.length} items</span></button><span><button class="btn sm" data-gmv="${gi}" data-d="-1" ${gi?"":"disabled"} aria-label="Move up">↑</button> <button class="btn sm" data-gmv="${gi}" data-d="1" ${gi<draft.length-1?"":"disabled"} aria-label="Move down">↓</button> <button class="btn sm bad" data-gdel="${gi}">Remove</button></span></div>
+  ${gi===openG?`<div><label>Section name</label><input data-gk="${gi}" value="${esc(grp.c)}"></div>${grp.items.map((it,ii)=>`<div class="irow">${F("Name",`${gi}.${ii}.n`,it.n)}${F("Price",`${gi}.${ii}.p`,it.p)}${F("Note",`${gi}.${ii}.d`,it.d)}<button class="btn sm bad" data-idel="${gi}.${ii}" aria-label="Remove item" style="margin-bottom:3px">✕</button></div>`).join("")}<button class="btn sm" data-iadd="${gi}" style="margin-top:10px">+ Add item</button>`:""}</div>`).join("")}
+ <div class="save"><button class="btn gold" id="sv">Save ${g.title}</button><button class="btn" id="rv">Discard changes</button><span id="sm" class="msg"></span></div>`}
 function staff(){if(!draft)draft=JSON.parse(JSON.stringify(C.pros||{}));
- return `<h2>Staff</h2><p style="color:var(--mute)">Who guests can pick when booking. One name per line; the first line is the default (e.g. "Any barber"). Open slots per time = number of names minus one, from the barber list.</p>
- ${TYPES.map(([k,l])=>`<div class="ed">${F(l+"s",k,(draft[k]||[]).join("\n"),"area")}</div>`).join("")}<div class="save"><button class="btn gold" id="sv">Save Staff</button><span id="sm" class="msg"></span></div>`}
+ return `<h2>Staff</h2><p style="color:var(--mute)">Who guests can pick when booking. One name per line; the first line is the default (e.g. "Any barber"). Chairs per time slot = number of barber names minus one (at least one).</p>
+ ${TYPES.filter(t=>t[0]!=="addon").map(([k,l])=>`<div class="ed">${F(l+"s",k,(draft[k]||[]).join("\n"),"area")}</div>`).join("")}<div class="save"><button class="btn gold" id="sv">Save Staff</button><span id="sm" class="msg"></span></div>`}
 const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-function hours(){if(!draft)draft={hours:JSON.parse(JSON.stringify(C.hours||[])),booking:{open:11,close:19,step:30,closedDays:[],...(C.booking||{})},samples:!!C.samples};const h=draft;
+function hours(){if(!draft)draft={hours:JSON.parse(JSON.stringify(C.hours||[])),booking:{open:10,close:19,step:30,closedDays:[],...(C.booking||{})},contact:{...(C.contact||{})},cardFee:C.cardFee??4};const h=draft,k=h.contact;
  return `<h2>Hours shown on the site</h2>${h.hours.map((r,i)=>`<div class="ed"><div class="grid2">${F("Label",`h${i}.0`,r[0])}${F("Hours",`h${i}.1`,r[1])}</div><button class="btn sm bad" data-hdel="${i}">Remove</button></div>`).join("")}
  <button class="btn" id="hadd">+ Add line</button>
  <h2 style="margin-top:24px">Spa booking times</h2><div class="ed"><div class="grid3">${F("First appointment (hour, 24h)","bo",h.booking.open,"number","min=0 max=23")}${F("Closes (hour, 24h)","bc",h.booking.close,"number","min=1 max=24")}${F("Slot every (minutes)","bs",h.booking.step,"number","min=10 step=5")}</div>
  <label>Spa closed on</label><div class="chk">${DAYS.map((d,i)=>`<label><input type="checkbox" data-cd="${i}" ${(h.booking.closedDays||[]).includes(i)?"checked":""}>${d}</label>`).join("")}</div></div>
- <div class="ed"><div class="chk"><label><input type="checkbox" id="smp" ${h.samples?"checked":""}> Show "sample pricing" notes on the site (turn off once the real menu is in)</label></div></div>
- <div class="save"><button class="btn gold" id="sv">Save Hours & Booking</button><span id="sm" class="msg"></span></div>`}
-function collect(){if(ED[view]){document.querySelectorAll("[data-k]").forEach(el=>{const[i,f]=el.dataset.k.split(".");let v=el.value;if(["g","m","t","p"].includes(f))v=+v||0;if(f==="f")v=v.split("\n").map(x=>x.trim()).filter(Boolean);draft[+i][f]=v});
-  document.querySelectorAll("[data-flag]").forEach(el=>{draft[+el.dataset.flag].b=el.checked?1:0});
-  if(view==="packages")draft.forEach((p,i)=>p.ids=[...document.querySelectorAll(`[data-ids="${i}"]:checked`)].map(x=>x.value))}
+ <h2 style="margin-top:24px">Contact &amp; payment</h2><div class="ed"><div class="grid2">${F("Phone","cphone",k.phone)}${F("Email","cemail",k.email)}${F("Street address","caddress",k.address)}${F("City, state, zip","ccity",k.city)}${F("Instagram link","cinstagram",k.instagram)}${F("Facebook link","cfacebook",k.facebook)}</div>
+ ${F("Card fee % (shown as \"card payments are X% more\"; 0 to hide)","cfee",h.cardFee,"number","min=0 max=10 step=0.5")}</div>
+ <div class="save"><button class="btn gold" id="sv">Save Hours &amp; Contact</button><span id="sm" class="msg"></span></div>`}
+function collect(){if(ED[view]){document.querySelectorAll("[data-k]").forEach(el=>{const[i,f]=el.dataset.k.split(".");let v=el.value;if(NUM.includes(f)||(view==="tiers"&&f==="p"))v=+v||0;if(f==="f")v=v.split("\n").map(x=>x.trim()).filter(Boolean);draft[+i][f]=v})}
+ else if(GM[view]){document.querySelectorAll("[data-gk]").forEach(el=>draft[+el.dataset.gk].c=el.value);document.querySelectorAll("[data-k]").forEach(el=>{const[g,i,f]=el.dataset.k.split(".");draft[+g].items[+i][f]=el.value})}
  else if(view==="staff"){document.querySelectorAll("[data-k]").forEach(el=>draft[el.dataset.k]=el.value.split("\n").map(x=>x.trim()).filter(Boolean))}
  else if(view==="hours"){document.querySelectorAll("[data-k^=h]").forEach(el=>{const[i,f]=el.dataset.k.slice(1).split(".");draft.hours[+i][+f]=el.value});
   draft.booking.open=+$("[data-k=bo]").value;draft.booking.close=+$("[data-k=bc]").value;draft.booking.step=+$("[data-k=bs]").value||30;
-  draft.booking.closedDays=[...document.querySelectorAll("[data-cd]:checked")].map(x=>+x.dataset.cd);draft.samples=$("#smp").checked}}
+  draft.booking.closedDays=[...document.querySelectorAll("[data-cd]:checked")].map(x=>+x.dataset.cd);
+  for(const f of ["phone","email","address","city","instagram","facebook"])draft.contact[f]=$(`[data-k=c${f}]`).value.trim();draft.cardFee=+$("[data-k=cfee]").value||0}}
+const put=(k,v)=>api("/api/admin/content/"+k,{method:"PUT",body:JSON.stringify({value:v})});
 async function save(){collect();const sm=$("#sm");sm.className="msg";sm.textContent="Saving…";
- try{if(ED[view])await api("/api/admin/content/"+ED[view].key,{method:"PUT",body:JSON.stringify({value:draft})});
-  else if(view==="staff")await api("/api/admin/content/pros",{method:"PUT",body:JSON.stringify({value:draft})});
-  else if(view==="hours"){await api("/api/admin/content/hours",{method:"PUT",body:JSON.stringify({value:draft.hours})});await api("/api/admin/content/booking",{method:"PUT",body:JSON.stringify({value:draft.booking})});await api("/api/admin/content/samples",{method:"PUT",body:JSON.stringify({value:draft.samples})})}
-  C=await fetch(API+"/api/content").then(r=>r.json());draft=null;draw();$("#sm").textContent="Saved — live on the site now."}
+ try{if(ED[view])await put(ED[view].key,draft);
+  else if(GM[view])await put(GM[view].key,draft.filter(g=>g.c.trim()).map(g=>({c:g.c.trim(),items:g.items.filter(i=>i.n.trim())})));
+  else if(view==="staff")await put("pros",draft);
+  else if(view==="hours"){await put("hours",draft.hours.filter(r=>r[0]||r[1]));await put("booking",draft.booking);await put("contact",draft.contact);await put("cardFee",draft.cardFee)}
+  C=await fetch(API+"/api/content").then(r=>r.json());draft=null;dirty=false;draw();$("#sm").textContent="Saved — live on the site now."}
  catch(e){sm.className="err";sm.textContent="Not saved: "+e.message}}
 function draw(){if(!token)return login();
- const body=view==="dash"?dash():view==="bookings"||view==="drill"?bookings():view==="inq"?inq():view==="staff"?staff():view==="hours"?hours():editor(view);
+ const body=view==="dash"?dash():view==="bookings"||view==="drill"?bookings():view==="inq"?inq():view==="staff"?staff():view==="hours"?hours():GM[view]?grouped(view):editor(view);
  $("#app").innerHTML=shell(body)}
 document.addEventListener("click",async e=>{const t=e.target.closest("button,[data-v]");if(!t)return;
- if(t.dataset.v){if(draft&&!confirmLeave())return;view=t.dataset.v;draft=null;filter=null;try{if(["dash","bookings","inq"].includes(view))await load()}catch(_){}draw();scrollTo(0,0);return}
+ if(t.dataset.v){if(draft&&!confirmLeave())return;view=t.dataset.v;draft=null;filter=null;openG=0;try{if(["dash","bookings","inq"].includes(view))await load()}catch(_){}draw();scrollTo(0,0);return}
  if(t.dataset.f){filter=t.dataset.f;if(view==="dash")view="drill";draw();scrollTo(0,0);return}
  if(t.id==="back"){view="dash";filter=null;draw();return}
  if(t.id==="out"){token="";sessionStorage.removeItem("rl_tok");draw();return}
@@ -147,11 +159,17 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button,[da
  if(t.dataset.mv){collect();const i=+t.dataset.mv,j=i+ +t.dataset.d;[draft[i],draft[j]]=[draft[j],draft[i]];draw();return}
  if(t.id==="hadd"){collect();draft.hours.push(["",""]);draw();return}
  if(t.dataset.hdel){collect();draft.hours.splice(+t.dataset.hdel,1);draw();return}
+ if(t.dataset.og!==undefined){collect();openG=+t.dataset.og===openG?-1:+t.dataset.og;draw();return}
+ if(t.id==="gadd"){collect();draft.push({c:"New section",items:[{n:"",p:"",d:""}]});openG=draft.length-1;draw();scrollTo(0,document.body.scrollHeight);return}
+ if(t.dataset.gdel){collect();if(draft[+t.dataset.gdel].items.length&&!t.dataset.sure){t.dataset.sure=1;t.textContent="Tap again to remove";return}draft.splice(+t.dataset.gdel,1);openG=-1;draw();return}
+ if(t.dataset.gmv){collect();const i=+t.dataset.gmv,j=i+ +t.dataset.d;[draft[i],draft[j]]=[draft[j],draft[i]];openG=j;draw();return}
+ if(t.dataset.iadd){collect();draft[+t.dataset.iadd].items.push({n:"",p:"",d:""});draw();return}
+ if(t.dataset.idel){collect();const[g,i]=t.dataset.idel.split(".");draft[+g].items.splice(+i,1);draw();return}
  if(t.id==="sv")return save();
  if(t.id==="rv"){draft=null;draw();return}
 });
 let dirty=false;document.addEventListener("input",()=>dirty=!!draft);
-const confirmLeave=()=>{if(!dirty)return true;dirty=false;return true};
+const confirmLeave=()=>{if(!dirty)return true;const b=document.getElementById("sv");if(b&&!b.dataset.warned){b.dataset.warned=1;const m=document.getElementById("sm");if(m){m.className="err";m.textContent="You have unsaved changes. Save, or tap the tab again to leave without saving."}return false}dirty=false;return true};
 document.addEventListener("change",e=>{if(e.target.id==="dq")draw()});
 (async()=>{if(token){try{await load()}catch(e){token=""}}draw()})();
 }

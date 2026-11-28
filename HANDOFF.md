@@ -37,6 +37,9 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 - 2026-11-27 — Steve asked for Admin: PIN login (0000 for now, env ADMIN_PIN), real bookings + inquiries in Postgres, all menu/packages/staff/membership/events/hours editable from Admin. Front stays on the static site (keeps rustic-leaf.onrender.com); API is a separate web service.
 
 ## Open items
+- House pairings are Claude's suggestions from their menu; owner should confirm or edit in Admin → Pairings.
+- Durations per service are estimates (site says cut ~30 min, cut+beard ~1 hr); confirm in Admin.
+- Their official site lives at rusticleafllc.com (Veritas One). Decide which site the domain points to.
 1. Real spa menu, member prices, membership tiers, events (current ones are labeled samples).
 2. Their Facebook images (leather barber chair, whiskey glass, cigars on wood) to replace drawn stand-ins.
 3. Confirm Friday lounge hours, phone, email, Instagram.
@@ -45,6 +48,7 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Rebuilt on the official site's real content (rusticleafllc.com, by Veritas One): spa menu (cash prices, card +4%), shoe shine ladder (ShoeShineUS / The Dapper Chaplain), 211-item drink menu and 66-cigar list as searchable full-screen sheets (#drinks, #cigars), real hours/phone/email/Instagram, house rules, private hire (20 seated / 60 buyout) with inquiry form, membership founding list, shop with reserve-for-pickup, map, FAQ, newsletter, LocalBusiness schema. Admin: editors for Spa & Shine, Drink Menu, Cigar List, Pairings, Events, Membership, Shop, Staff, Hours & Contact (+card fee). defaults.json version 2 reseeds the DB content once on deploy.
 - 2026-11-27 — Photo re-graded: blue cast removed (warm white balance, more in shadows), gentler local contrast and sharpening (no HDR halos), same perspective fix. Hero taller and photo shifted so the Rustic Leaf sign sits below the nav; hero paragraph removed to keep the fireplace clear.
 - 2026-11-27 — Fire loads instantly: /fire.jpg poster (same clip's still) shows as the firebox background before any video bytes; clip switched to 960x540 (15 MB vs 22 MB); until the API's memory cache is warm, /fire.mp4 Range requests are proxied straight to Pexels. Removed the fade-in step.
 - 2026-11-27 — Removed all drawn/WebGL fire code (it flashed before the video). Fire is now only real footage: Pexels #35042279 (dark firebox, logs laid across, tall even flames) chosen as the fancier fire; ember glow shows for the half-second before it plays.

@@ -1,35 +1,1933 @@
 {
- "services":[
-  {"id":"cut","c":"Barber","n":"The Classic Cut","d":"Consultation, precision cut, hot towel, neck shave, style","g":40,"m":32,"t":45,"k":"barber"},
-  {"id":"shave","c":"Barber","n":"Hot-Towel Straight-Razor Shave","d":"Pre-shave oil, eucalyptus steamed towels, two passes, cold towel, balm","g":45,"m":36,"t":45,"k":"barber"},
-  {"id":"combo","c":"Barber","n":"Cut & Shave","d":"The full chair, start to finish","g":75,"m":60,"t":75,"k":"barber"},
-  {"id":"beard","c":"Barber","n":"Beard Sculpt","d":"Shape, razor line-up, hot towel, beard oil","g":30,"m":24,"t":30,"k":"barber"},
-  {"id":"head","c":"Barber","n":"Head Shave","d":"Straight razor, hot towels, scalp massage","g":40,"m":32,"t":40,"k":"barber"},
-  {"id":"mani","c":"Hands & Feet","n":"Gentleman's Manicure","d":"Soak, shape, cuticle care, buff, hand and arm massage","g":35,"m":28,"t":30,"k":"nails"},
-  {"id":"pedi","c":"Hands & Feet","n":"Gentleman's Pedicure","d":"Soak, callus work, nails, scrub, foot and calf massage","g":50,"m":40,"t":50,"k":"nails"},
-  {"id":"mp","c":"Hands & Feet","n":"Manicure & Pedicure","d":"Both, back to back in the club chair","g":80,"m":64,"t":80,"k":"nails"},
-  {"id":"shine","c":"Shoe Shine","n":"Shoe Shine","d":"Clean, condition, polish, buff — while you wait","g":12,"m":8,"t":15,"k":"shine"},
-  {"id":"boot","c":"Shoe Shine","n":"Boot Shine","d":"Western and work boots, full treatment","g":18,"m":12,"t":20,"k":"shine"},
-  {"id":"exotic","c":"Shoe Shine","n":"Exotic Leather Care","d":"Ostrich, gator, snake — cleaned and conditioned","g":30,"m":24,"t":30,"k":"shine"}
- ],
- "packages":[
-  {"n":"The Executive","p":110,"d":"Cut & shave, manicure, and a shoe shine. One pour on the house.","ids":["combo","mani","shine"]},
-  {"n":"The Rustic Leaf","p":185,"d":"Cut & shave, manicure and pedicure, boot shine, and a cigar from the house selection.","ids":["combo","mp","boot"]},
-  {"n":"The Groom","p":150,"d":"The wedding-week ritual: cut, shave, manicure, shine. Ask about groups.","ids":["combo","mani","shine"]}
- ],
- "pros":{"barber":["Any barber","Barber 1","Barber 2","Barber 3"],"nails":["Any nail tech","Nail tech 1","Nail tech 2"],"shine":["Shine stand"]},
- "tiers":[
-  {"n":"Lounge","p":75,"f":["Private humidor locker","10% off cigars and the bar","Member spa pricing","Member-only evenings"]},
-  {"n":"Gentleman","p":135,"b":1,"f":["Everything in Lounge","One cut or shave every month","Unlimited shoe shines","Priority booking"]},
-  {"n":"Founders","p":275,"f":["Everything in Gentleman","Monthly manicure & pedicure","Two guest passes a month","Private room credit"]}
- ],
- "events":[
-  {"w":"THURSDAYS · 7 PM","t":"Pour & Pair","d":"A bourbon matched to a cigar, walked through by the bar."},
-  {"w":"GAME DAYS","t":"Kickoff in the Lounge","d":"Every game on the screens and buckets on ice."},
-  {"w":"MONTHLY","t":"Cigar Maker Night","d":"A brand rep in house and event-only pricing on boxes."},
-  {"w":"SATURDAYS","t":"Fireside Sessions","d":"Live acoustic music by the hearth."}
- ],
- "hours":[["Barber & Spa Services","11 AM – 7 PM"],["Lounge · Monday – Thursday","11 AM – 12 AM"],["Lounge · Friday – Sunday","11 AM – 2 AM"]],
- "booking":{"open":11,"close":19,"step":30,"closedDays":[]},
- "samples":true
+"version": 2,
+"services": [
+{
+"id": "haircut-scissor-cut",
+"c": "Barber & Grooming",
+"n": "Haircut, Scissor Cut",
+"d": "",
+"g": 35,
+"t": 30,
+"k": "barber"
+},
+{
+"id": "haircut-fade",
+"c": "Barber & Grooming",
+"n": "Haircut, Fade",
+"d": "",
+"g": 35,
+"t": 30,
+"k": "barber"
+},
+{
+"id": "hot-towel-beard-shave",
+"c": "Barber & Grooming",
+"n": "Hot Towel Beard Shave",
+"d": "",
+"g": 20,
+"t": 30,
+"k": "barber"
+},
+{
+"id": "beard-line-up-shave",
+"c": "Barber & Grooming",
+"n": "Beard Line-Up Shave",
+"d": "",
+"g": 15,
+"t": 15,
+"k": "barber"
+},
+{
+"id": "black-mask-facial",
+"c": "Barber & Grooming",
+"n": "Black Mask Facial",
+"d": "",
+"g": 15,
+"t": 15,
+"k": "barber"
+},
+{
+"id": "shampoo-head-massage",
+"c": "Barber & Grooming",
+"n": "Shampoo & Head Massage",
+"d": "",
+"g": 10,
+"t": 15,
+"k": "barber"
+},
+{
+"id": "the-executive-detail",
+"c": "Barber & Grooming",
+"n": "The Executive Detail",
+"d": "Barber package: cut and beard work with hot towels. Ask the desk for today's details.",
+"g": 55,
+"t": 45,
+"k": "barber"
+},
+{
+"id": "the-commanding-ritual",
+"c": "Barber & Grooming",
+"n": "The Commanding Ritual",
+"d": "The full chair: cut, hot towel shave and the extras. Ask the desk for today's details.",
+"g": 70,
+"t": 60,
+"k": "barber"
+},
+{
+"id": "rejuvenating-face-mask",
+"c": "Add-ons",
+"n": "Rejuvenating Face Mask",
+"d": "",
+"g": 10,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "eyebrow-grooming",
+"c": "Add-ons",
+"n": "Eyebrow Grooming",
+"d": "",
+"g": 10,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "ear-or-nose-hair-removal",
+"c": "Add-ons",
+"n": "Ear or Nose Hair Removal",
+"d": "",
+"g": 10,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "nail-buff-shine",
+"c": "Add-ons",
+"n": "Nail Buff & Shine",
+"d": "",
+"g": 10,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "premium-men-s-nail-stren",
+"c": "Add-ons",
+"n": "Premium Men's Nail Strengthener",
+"d": "",
+"g": 10,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "deep-callus-restoration",
+"c": "Add-ons",
+"n": "Deep Callus Restoration",
+"d": "",
+"g": 10,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "paraffin-wax-hands",
+"c": "Add-ons",
+"n": "Paraffin Wax, Hands",
+"d": "",
+"g": 15,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "paraffin-wax-feet",
+"c": "Add-ons",
+"n": "Paraffin Wax, Feet",
+"d": "",
+"g": 15,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "cbd-foot-recovery-massag",
+"c": "Add-ons",
+"n": "CBD Foot Recovery Massage",
+"d": "",
+"g": 25,
+"t": 10,
+"k": "addon"
+},
+{
+"id": "the-gentleman-s-standard",
+"c": "Hand & Foot Care",
+"n": "The Gentleman's Standard Manicure",
+"d": "Nail trimming and shaping, cuticle care, warm towels, hydrating hand massage, and a matte or clear protective finish.",
+"g": 35,
+"t": 30,
+"k": "nails"
+},
+{
+"id": "the-officer-s-detail-man",
+"c": "Hand & Foot Care",
+"n": "The Officer's Detail Manicure",
+"d": "The Gentleman's Standard Manicure plus exfoliating scrub, paraffin wax, and extended hand massage.",
+"g": 55,
+"t": 45,
+"k": "nails"
+},
+{
+"id": "the-commander-s-pedicure",
+"c": "Hand & Foot Care",
+"n": "The Commander's Pedicure",
+"d": "Aromatherapy soak, nail trimming and shaping, callus care, heated towels, paraffin wax, and extended foot and calf massage.",
+"g": 95,
+"t": 75,
+"k": "nails"
+},
+{
+"id": "the-liberty-pedicure",
+"c": "Hand & Foot Care",
+"n": "The Liberty Pedicure",
+"d": "Soak, nail trimming and shaping, callus care, foot scrub, and massage.",
+"g": 50,
+"t": 45,
+"k": "nails"
+},
+{
+"id": "the-veteran-s-reserve-pe",
+"c": "Hand & Foot Care",
+"n": "The Veteran's Reserve Pedicure",
+"d": "Luxury foot soak, nail trimming and shaping, premium exfoliation, callus removal, restorative mask of choice, paraffin wax, hand massage, and a complimentary premium cigar or beverage of choice (where permitted).",
+"g": 75,
+"t": 60,
+"k": "nails"
+},
+{
+"id": "the-loafer",
+"c": "Shoe Shine",
+"n": "The Loafer",
+"d": "Clean and Buff",
+"g": 15,
+"t": 10,
+"k": "shine"
+},
+{
+"id": "the-captoe",
+"c": "Shoe Shine",
+"n": "The Captoe",
+"d": "Low Shine",
+"g": 25,
+"t": 15,
+"k": "shine"
+},
+{
+"id": "the-wingtip",
+"c": "Shoe Shine",
+"n": "The Wingtip",
+"d": "Medium Shine",
+"g": 35,
+"t": 20,
+"k": "shine"
+},
+{
+"id": "the-adelaide",
+"c": "Shoe Shine",
+"n": "The Adelaide",
+"d": "High Gloss Shine",
+"g": 45,
+"t": 25,
+"k": "shine"
+},
+{
+"id": "the-wholecut",
+"c": "Shoe Shine",
+"n": "The Wholecut",
+"d": "Mirror Shine",
+"g": 50,
+"t": 30,
+"k": "shine"
+}
+],
+"pros": {
+"barber": [
+"Any barber"
+],
+"nails": [
+"Any nail tech"
+],
+"shine": [
+"Shoe shine stand"
+]
+},
+"drinks": [
+{
+"c": "Domestic",
+"items": [
+{
+"n": "Michelob Ultra",
+"p": "$5",
+"d": ""
+},
+{
+"n": "Miller Lite",
+"p": "$5",
+"d": ""
+},
+{
+"n": "Coors Light",
+"p": "$5",
+"d": ""
+},
+{
+"n": "Bud Light",
+"p": "$5",
+"d": ""
+},
+{
+"n": "Michelob Gold",
+"p": "$5",
+"d": ""
+}
+]
+},
+{
+"c": "Hard Seltzer",
+"items": [
+{
+"n": "High Noon",
+"p": "$7",
+"d": ""
+},
+{
+"n": "White Claw",
+"p": "$6",
+"d": ""
+},
+{
+"n": "Topo Chico Hard Seltzer",
+"p": "$6",
+"d": ""
+},
+{
+"n": "VMC",
+"p": "$7",
+"d": "Tequila-based canned cocktail"
+}
+]
+},
+{
+"c": "Mexican & Imported",
+"items": [
+{
+"n": "Modelo Especial",
+"p": "$6",
+"d": ""
+},
+{
+"n": "Dos Equis Lager",
+"p": "$6",
+"d": ""
+},
+{
+"n": "Corona Extra",
+"p": "$6",
+"d": ""
+},
+{
+"n": "Pacifico",
+"p": "$6",
+"d": ""
+}
+]
+},
+{
+"c": "Nonalcoholic Beer",
+"items": [
+{
+"n": "Heineken 0.0",
+"p": "$5",
+"d": ""
+},
+{
+"n": "Athletic Brewing",
+"p": "$5",
+"d": ""
+},
+{
+"n": "Michelob Ultra Zero",
+"p": "$5",
+"d": ""
+}
+]
+},
+{
+"c": "Texas Craft",
+"items": [
+{
+"n": "Shiner Bock",
+"p": "$6",
+"d": ""
+},
+{
+"n": "Saint Arnold Rotating Selection",
+"p": "$7",
+"d": ""
+},
+{
+"n": "Karbach Rotating Selection",
+"p": "$7",
+"d": ""
+}
+]
+},
+{
+"c": "Classics",
+"items": [
+{
+"n": "Daiquiri",
+"p": "$10",
+"d": "Bacardi Superior white rum, fresh lime juice, simple syrup"
+},
+{
+"n": "Dirty Martini",
+"p": "$12",
+"d": "Beefeater gin, dry vermouth, olive brine"
+},
+{
+"n": "Dry Martini",
+"p": "$11",
+"d": "Beefeater gin, dry vermouth"
+},
+{
+"n": "Espresso Martini",
+"p": "$15",
+"d": "Ketel One vodka, J.F. Haden's Espresso Liqueur, fresh espresso, simple syrup"
+},
+{
+"n": "French 75 with Moët",
+"p": "$26",
+"d": "Beefeater gin, fresh lemon juice, simple syrup, topped with Moët & Chandon Impérial Brut"
+},
+{
+"n": "Moscow Mule",
+"p": "$13 – $14",
+"d": "Vodka, fresh lime juice, and ginger beer, served over ice in a copper mug. Choose Original or a flavor variation."
+},
+{
+"n": "Mai Tai",
+"p": "$16",
+"d": "Appleton Estate Signature rum, Rhum Clément VSOP rum, Pierre Ferrand Dry Curaçao, orgeat, fresh lime juice"
+},
+{
+"n": "Manhattan",
+"p": "$13",
+"d": "Redemption Rye whiskey, sweet vermouth, Angostura bitters"
+},
+{
+"n": "Margarita",
+"p": "$13 – $14",
+"d": "Espolòn Blanco tequila, Cointreau, fresh lime juice"
+},
+{
+"n": "Martini",
+"p": "$12 – $13",
+"d": "Beefeater gin, dry vermouth"
+},
+{
+"n": "Mojito",
+"p": "$12 – $13",
+"d": "Bacardi Superior white rum, fresh lime juice, simple syrup, fresh mint, Fever-Tree soda"
+},
+{
+"n": "Negroni",
+"p": "$13",
+"d": "Beefeater gin, Campari, sweet vermouth"
+},
+{
+"n": "Old-Fashioned",
+"p": "$13 – $15",
+"d": "Woodford Reserve bourbon, demerara syrup, Angostura bitters"
+},
+{
+"n": "Penicillin",
+"p": "$16",
+"d": "Monkey Shoulder blended Scotch, fresh lemon juice, honey-ginger syrup, Laphroaig 10 float"
+},
+{
+"n": "Sazerac",
+"p": "$14",
+"d": "Redemption Rye whiskey, sugar, Peychaud's bitters, Herbsaint rinse"
+},
+{
+"n": "Sidecar",
+"p": "$16",
+"d": "Hennessy VS cognac, Cointreau, fresh lemon juice"
+},
+{
+"n": "Whiskey Sour",
+"p": "$13",
+"d": "Woodford Reserve bourbon, fresh lemon juice, simple syrup, egg white"
+},
+{
+"n": "Paloma",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Carreta",
+"p": "$12",
+"d": "Ranch Water-style cocktail with tequila, fresh lime juice, and Topo Chico, served over ice."
+},
+{
+"n": "Long Island Iced Tea",
+"p": "$13",
+"d": ""
+},
+{
+"n": "AMF",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Sex on the Beach",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Bay Breeze",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Sea Breeze",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Screwdriver",
+"p": "$13",
+"d": ""
+}
+]
+},
+{
+"c": "Signature Cocktails",
+"items": [
+{
+"n": "Aviation",
+"p": "$13",
+"d": "Beefeater gin, Luxardo Maraschino, fresh lemon juice, crème de violette"
+},
+{
+"n": "The 1775",
+"p": "$15",
+"d": "Woodford Reserve, Hennessy VS, demerara syrup, Angostura and orange bitters"
+},
+{
+"n": "Blue Leaf",
+"p": "$13",
+"d": "Ketel One, blueberry syrup, grapefruit juice, cucumber juice, cucumber slices"
+},
+{
+"n": "D-Day",
+"p": "$13",
+"d": "Jamaican rum, citrus, mango syrup, topped with Fever-Tree cucumber soda"
+},
+{
+"n": "Devil Dog",
+"p": "$12",
+"d": "Tanteo Jalapeño Tequila, Chinola, passion fruit juice, lime juice, St-Germain"
+},
+{
+"n": "El Padrino del Valle",
+"p": "$13",
+"d": "Espolòn Reposado, Del Maguey Vida mezcal, Disaronno, black walnut and orange bitters"
+},
+{
+"n": "Gentleman's Reserve",
+"p": "$16",
+"d": "Wild Turkey Private Select, raspberry syrup, vanilla, Amaro Montenegro, orange and Angostura bitters"
+},
+{
+"n": "The 11th",
+"p": "$13",
+"d": "Buffalo Trace, honey syrup, rosemary syrup, fresh lemon juice"
+},
+{
+"n": "The Ember",
+"p": "$14",
+"d": "Tanqueray No. 10, lemon juice, St-Germain, muddled cucumber, jalapeño and basil"
+},
+{
+"n": "Leaf and Order",
+"p": "$14",
+"d": "Ilegal Joven mezcal, kiwi-sage syrup, citrus, yuzu"
+},
+{
+"n": "Rustic Bloom",
+"p": "$13",
+"d": "Beefeater gin, hibiscus syrup, lemon juice, St-Germain, topped with sparkling wine"
+}
+]
+},
+{
+"c": "Coffee & Tea",
+"items": [
+{
+"n": "Freshly Brewed Coffee",
+"p": "$3",
+"d": "Regular or decaffeinated."
+},
+{
+"n": "Espresso",
+"p": "$3 – $4",
+"d": "Rich, concentrated and aromatic."
+},
+{
+"n": "Americano",
+"p": "$4",
+"d": "Espresso lengthened with hot water."
+},
+{
+"n": "Premium Hot Tea",
+"p": "$3",
+"d": "Ask your host for today's selection."
+},
+{
+"n": "Classic Hot Chocolate",
+"p": "$4",
+"d": "Warm, velvety cocoa."
+}
+]
+},
+{
+"c": "Coffee with Spirits",
+"items": [
+{
+"n": "Add Baileys",
+"p": "$3",
+"d": ""
+},
+{
+"n": "Add Kahlúa",
+"p": "$3",
+"d": ""
+},
+{
+"n": "Add Jameson",
+"p": "$4",
+"d": ""
+},
+{
+"n": "The Morning Watch",
+"p": "$8",
+"d": "Fresh coffee and Baileys Irish Cream."
+},
+{
+"n": "The Night Ledger",
+"p": "$8",
+"d": "Fresh coffee and Kahlúa coffee liqueur."
+},
+{
+"n": "The Irish Standard",
+"p": "$9",
+"d": "Fresh coffee and Jameson Irish Whiskey."
+}
+]
+},
+{
+"c": "House Shots",
+"items": [
+{
+"n": "Mexican Lollipop",
+"p": "$7",
+"d": "Espolòn Blanco tequila, watermelon pucker, fresh lime juice"
+},
+{
+"n": "Vegas Bomb",
+"p": "$8",
+"d": "Crown Royal, peach schnapps, Malibu, cranberry, Red Bull"
+},
+{
+"n": "Green Tea Shot",
+"p": "$7",
+"d": "Jameson, peach schnapps, sour mix, splash of lemon-lime soda"
+},
+{
+"n": "Lemon Drop",
+"p": "$13",
+"d": "Ketel One vodka, Cointreau, fresh lemon juice, simple syrup"
+}
+]
+},
+{
+"c": "Cognac",
+"items": [
+{
+"n": "Hennessy VS Cognac",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Courvoisier VS Cognac",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Rémy Martin VSOP Cognac",
+"p": "$12 – $22",
+"d": ""
+}
+]
+},
+{
+"c": "Gin",
+"items": [
+{
+"n": "Beefeater Gin",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "McCormick Gin",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Seagram's Gin",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Aviation American Gin",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Bombay Sapphire Gin",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Hendrick's Gin",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Tanqueray London Dry Gin",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Tanqueray No. Ten Gin",
+"p": "$11 – $20",
+"d": ""
+}
+]
+},
+{
+"c": "Liqueurs",
+"items": [
+{
+"n": "DeKuyper Peachtree Schnapps",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "DeKuyper Watermelon Pucker",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Kahlúa",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Di Amore Amaretto",
+"p": "$8 – $16",
+"d": ""
+},
+{
+"n": "Campari",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "X-Rated Liqueur",
+"p": "$8 – $16",
+"d": ""
+},
+{
+"n": "St-Germain Elderflower",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Amaro Montenegro",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Chinola",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Cointreau",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Disaronno Amaretto",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Dry Vermouth",
+"p": "$5 – $9",
+"d": ""
+},
+{
+"n": "Herbsaint",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "J.F. Haden's Espresso Liqueur",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Limoncello",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Luxardo Maraschino Liqueur",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Pierre Ferrand Dry Curaçao",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Rothman & Winter Crème de Violette",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Sweet Vermouth",
+"p": "$5 – $9",
+"d": ""
+},
+{
+"n": "Pimm's",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Blue Curaçao",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Sour Apple Pucker",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Midori",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Hpnotiq",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Aperol",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Chambord",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Frangelico",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Baileys Irish Cream",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Grand Marnier",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Jägermeister",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Fernet-Branca",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Royal Club Dark Cacao",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Royal Club Peach Schnapps",
+"p": "$6 – $11",
+"d": ""
+}
+]
+},
+{
+"c": "Rum",
+"items": [
+{
+"n": "Calypso Silver Rum",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Bacardi Superior Rum",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Malibu Coconut Rum",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Appleton Estate Signature Jamaican Rum",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Rhum Clément VSOP Martinique Rum",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Captain Morgan Spiced Rum",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Diplomático Reserva Exclusiva Rum",
+"p": "$12 – $22",
+"d": ""
+}
+]
+},
+{
+"c": "Tequila & Mezcal",
+"items": [
+{
+"n": "Cuervo Silver Tequila",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Exotico Reposado Tequila",
+"p": "$7 – $12",
+"d": ""
+},
+{
+"n": "Tanteo Jalapeño Tequila",
+"p": "$10 – $17",
+"d": ""
+},
+{
+"n": "Amarás Verde Mezcal",
+"p": "$11 – $19",
+"d": ""
+},
+{
+"n": "Espolòn Blanco Tequila",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Espolòn Reposado Tequila",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Cazadores Blanco Tequila",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Teremana Blanco Tequila",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Herradura Reposado Tequila",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Patrón Silver Tequila",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Don Julio Blanco Tequila",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Don Julio Reposado Tequila",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "Don Julio Añejo Tequila",
+"p": "$12 – $24",
+"d": ""
+},
+{
+"n": "Don Julio 1942 Añejo Tequila",
+"p": "$28 – $50",
+"d": ""
+},
+{
+"n": "Casamigos Reposado Tequila",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "Casa Noble Tequila",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Clase Azul Reposado Tequila",
+"p": "$30 – $55",
+"d": ""
+},
+{
+"n": "400 Conejos Mezcal",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Bruxo Mezcal",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "Del Maguey Vida Mezcal",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Ilegal Joven Mezcal",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Ilegal Reposado Mezcal",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "Monte Alban Mezcal con Gusano",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Montelobos Espadín Mezcal",
+"p": "$11 – $20",
+"d": ""
+}
+]
+},
+{
+"c": "Vodka",
+"items": [
+{
+"n": "Nikolai Vodka",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Belvedere Organic Vodka",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Tito's Handmade Vodka",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Grey Goose Vodka",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Ketel One Vodka",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Smirnoff Spicy Tamarind Vodka",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Svedka Vodka",
+"p": "$8 – $14",
+"d": ""
+}
+]
+},
+{
+"c": "Whiskey & Scotch",
+"items": [
+{
+"n": "Kentucky Deluxe Blend",
+"p": "$6 – $11",
+"d": ""
+},
+{
+"n": "Old Forester Bourbon",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Buchanan's 12 Year Scotch",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Woodford Reserve Bourbon",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Buffalo Trace Bourbon",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Bulleit Bourbon",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Maker's Mark Bourbon",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Angel's Envy Bourbon",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "Blanton's Single Barrel Bourbon",
+"p": "$20 – $36",
+"d": ""
+},
+{
+"n": "Bulleit Rye Whiskey",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Woodford Reserve Rye",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "Jack Daniel's Tennessee Whiskey",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Crown Royal Canadian Whisky",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Crown Royal Apple",
+"p": "$9 – $16",
+"d": ""
+},
+{
+"n": "Jameson Irish Whiskey",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Monkey Shoulder Scotch",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Johnnie Walker Black Label",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Buchanan's Pineapple",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Johnnie Walker Blue Label",
+"p": "$35 – $65",
+"d": ""
+},
+{
+"n": "The Glenlivet 12",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "The Macallan 12",
+"p": "$18 – $33",
+"d": ""
+},
+{
+"n": "Colonel E.H. Taylor Jr. Small Batch Bourbon",
+"p": "$15 – $28",
+"d": ""
+},
+{
+"n": "W.L. Weller 12 Year Bourbon",
+"p": "$17 – $32",
+"d": ""
+},
+{
+"n": "Jim Beam Red Stag Black Cherry",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "WhistlePig 10 Year Small Batch Rye Whiskey",
+"p": "$20 – $36",
+"d": ""
+},
+{
+"n": "Wild Turkey Private Select Bourbon",
+"p": "$11 – $20",
+"d": ""
+},
+{
+"n": "WhistlePig PiggyBack 6 Year Rye Whiskey",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "Suntory Whisky Toki",
+"p": "$8 – $15",
+"d": ""
+},
+{
+"n": "Redemption Rye Whiskey",
+"p": "$10 – $18",
+"d": ""
+},
+{
+"n": "Laphroaig 10 Year Islay Scotch",
+"p": "$12 – $22",
+"d": ""
+},
+{
+"n": "W.L. Weller Antique 107 Bourbon",
+"p": "$8 – $21",
+"d": ""
+},
+{
+"n": "Jim Beam Rye",
+"p": "$8 – $14",
+"d": ""
+},
+{
+"n": "Seagram's 7 Crown",
+"p": "$7 – $12",
+"d": ""
+}
+]
+},
+{
+"c": "Red",
+"items": [
+{
+"n": "Meiomi Pinot Noir",
+"p": "$12 – $44",
+"d": "Silky red fruit, baking spice and soft oak."
+},
+{
+"n": "Daou Pessimist",
+"p": "$13 – $48",
+"d": "Bold dark fruit, spice and a rich structured finish."
+},
+{
+"n": "Decoy Cabernet Sauvignon",
+"p": "$14 – $52",
+"d": "Black cherry, cassis and polished tannins."
+},
+{
+"n": "Austin Hope Cabernet Sauvignon",
+"p": "$24 – $95",
+"d": "Full-bodied dark fruit, mocha and a long finish."
+},
+{
+"n": "Rotating Texas Red",
+"p": "$12 – $44",
+"d": "A locally selected red showcasing Texas wine."
+}
+]
+},
+{
+"c": "Rosé",
+"items": [
+{
+"n": "Whispering Angel Rosé",
+"p": "$13 – $48",
+"d": "Pale, dry and elegant with soft red fruit and citrus."
+},
+{
+"n": "Rotating Texas White or Rosé",
+"p": "$11 – $40",
+"d": "A locally selected bottle with Texas character."
+}
+]
+},
+{
+"c": "Sparkling",
+"items": [
+{
+"n": "La Marca Prosecco",
+"p": "$10 – $38",
+"d": "Bright citrus, green apple and lively bubbles."
+},
+{
+"n": "Chandon Brut",
+"p": "$12 – $45",
+"d": "Crisp apple, pear and a clean, dry finish."
+},
+{
+"n": "Moët & Chandon Impérial Brut Champagne",
+"p": "$18 – $85",
+"d": ""
+},
+{
+"n": "Castellblanc Brut Reserva Cava",
+"p": "$8 – $28",
+"d": ""
+},
+{
+"n": "Freixenet Cordon Negro Extra Dry",
+"p": "$9 – $32",
+"d": ""
+}
+]
+},
+{
+"c": "White",
+"items": [
+{
+"n": "Kim Crawford Sauvignon Blanc",
+"p": "$11 – $40",
+"d": "Vibrant citrus, tropical fruit and fresh acidity."
+},
+{
+"n": "La Crema Chardonnay",
+"p": "$12 – $44",
+"d": "Rich orchard fruit, gentle oak and a smooth finish."
+},
+{
+"n": "Santa Margherita Pinot Grigio",
+"p": "$14 – $55",
+"d": "Crisp and refreshing with bright pear and citrus."
+},
+{
+"n": "Josh Cellars Chardonnay",
+"p": "$9 – $32",
+"d": ""
+}
+]
+},
+{
+"c": "Zero-Proof / Mocktails",
+"items": [
+{
+"n": "The Quiet Watch",
+"p": "$8",
+"d": "Cucumber, mint, lime, honey and tonic."
+},
+{
+"n": "The Homefront",
+"p": "$8",
+"d": "Blackberry, lemon, rosemary-honey syrup and soda."
+},
+{
+"n": "The Brass Shield",
+"p": "$8",
+"d": "Pineapple, lime, honey and ginger beer."
+},
+{
+"n": "Evening Colors",
+"p": "$8",
+"d": "Blood orange, hibiscus tea, lemon, honey and soda."
+},
+{
+"n": "Soda Water",
+"p": "$3",
+"d": ""
+}
+]
+},
+{
+"c": "Sodas & Mixers",
+"items": [
+{
+"n": "Fever-Tree",
+"p": "$4",
+"d": ""
+},
+{
+"n": "Soda",
+"p": "$3",
+"d": ""
+},
+{
+"n": "Red Bull",
+"p": "$3",
+"d": ""
+},
+{
+"n": "White Rock Tonic Water",
+"p": "$3",
+"d": ""
+},
+{
+"n": "Juice",
+"p": "$3",
+"d": ""
+}
+]
+}
+],
+"cigars": [
+{
+"c": "Arturo Fuente",
+"items": [
+{
+"n": "Chateau Fuente Maduro",
+"p": "$14",
+"d": "4.5 x 50"
+},
+{
+"n": "Hemingway Short Story",
+"p": "$13",
+"d": "4 x 49"
+},
+{
+"n": "Chateau Fuente Natural",
+"p": "$10",
+"d": ""
+},
+{
+"n": "Chateau Fuente Natural",
+"p": "$175",
+"d": "Box"
+},
+{
+"n": "Cuban Corona Natural",
+"p": "$11",
+"d": ""
+},
+{
+"n": "Curly Head Deluxe Natural",
+"p": "$10",
+"d": ""
+},
+{
+"n": "Curly Head Deluxe Natural",
+"p": "$110",
+"d": "Box"
+},
+{
+"n": "Flor Fina 8-5-8 Maduro",
+"p": "$10",
+"d": ""
+},
+{
+"n": "Hemingway Work of Art Natural",
+"p": "$15",
+"d": ""
+},
+{
+"n": "Rosado R52",
+"p": "$15",
+"d": ""
+}
+]
+},
+{
+"c": "Ashton",
+"items": [
+{
+"n": "Cabinet No. 6",
+"p": "$27",
+"d": "5.5 x 50"
+},
+{
+"n": "VSG Robusto",
+"p": "$27",
+"d": "5.5 x 50"
+}
+]
+},
+{
+"c": "AVO",
+"items": [
+{
+"n": "Syncro Nicaragua Toro",
+"p": "$19",
+"d": "6 x 54"
+},
+{
+"n": "Classic No. 2",
+"p": "$14",
+"d": ""
+},
+{
+"n": "XO Intermezzo",
+"p": "$13",
+"d": ""
+},
+{
+"n": "XO Intermezzo",
+"p": "$150",
+"d": "Box"
+}
+]
+},
+{
+"c": "CLE",
+"items": [
+{
+"n": "Connecticut Toro 11/18",
+"p": "$12",
+"d": ""
+}
+]
+},
+{
+"c": "Cohiba",
+"items": [
+{
+"n": "Red Dot Toro Tube",
+"p": "$38",
+"d": "6 x 50"
+},
+{
+"n": "Serie M Reserva Azul Toro",
+"p": "$41",
+"d": "6 x 52"
+}
+]
+},
+{
+"c": "Crux",
+"items": [
+{
+"n": "Epicure Toro",
+"p": "$21",
+"d": "6.25 x 52"
+},
+{
+"n": "Epicure Maduro",
+"p": "$22",
+"d": ""
+}
+]
+},
+{
+"c": "Davidoff",
+"items": [
+{
+"n": "Aniversario No. 3",
+"p": "$55",
+"d": "6 x 50"
+},
+{
+"n": "Millennium Robusto",
+"p": "$31",
+"d": ""
+},
+{
+"n": "Signature 2000",
+"p": "$20",
+"d": ""
+}
+]
+},
+{
+"c": "Deadwood",
+"items": [
+{
+"n": "Dominicana Toro",
+"p": "$20",
+"d": "6 x 50"
+},
+{
+"n": "Fat Bottom Betty Robusto",
+"p": "$19",
+"d": "5 x 54"
+},
+{
+"n": "Crazy Alice",
+"p": "$10",
+"d": ""
+},
+{
+"n": "Crazy Alice",
+"p": "$95",
+"d": "Box"
+},
+{
+"n": "Dominicana Buenas Noches Robusto",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Dominicana Buenas Noches Robusto",
+"p": "$130",
+"d": "Box"
+},
+{
+"n": "Fat Bottom Betty Toro",
+"p": "$13",
+"d": ""
+},
+{
+"n": "Fat Bottom Betty Toro",
+"p": "$130",
+"d": "Box"
+},
+{
+"n": "Sweet Jane",
+"p": "$11",
+"d": ""
+},
+{
+"n": "Dominicana Buenas Noches (Large)",
+"p": "$14",
+"d": ""
+}
+]
+},
+{
+"c": "Diamond Crown",
+"items": [
+{
+"n": "Julius Caeser Toro",
+"p": "$25",
+"d": "6 x 52"
+}
+]
+},
+{
+"c": "La Aroma de Cuba",
+"items": [
+{
+"n": "Mi Amor Robusto",
+"p": "$11",
+"d": ""
+}
+]
+},
+{
+"c": "La Flor Dominicana",
+"items": [
+{
+"n": "Double Ligero Chisel Maduro",
+"p": "$19",
+"d": "6 x 54"
+}
+]
+},
+{
+"c": "Leaf by Oscar",
+"items": [
+{
+"n": "Connecticut Toro",
+"p": "$17",
+"d": "6 x 52"
+},
+{
+"n": "Rojo Toro",
+"p": "$17",
+"d": "6 x 52"
+},
+{
+"n": "Maduro Toro",
+"p": "$11",
+"d": ""
+}
+]
+},
+{
+"c": "Liga Privada",
+"items": [
+{
+"n": "No. 9 Toro",
+"p": "$30",
+"d": "6 x 52"
+}
+]
+},
+{
+"c": "Montecristo",
+"items": [
+{
+"n": "1935 Anniversary Nicaragua Toro",
+"p": "$31",
+"d": "6 x 54"
+},
+{
+"n": "Classic Robusto",
+"p": "$19",
+"d": ""
+},
+{
+"n": "White Toro",
+"p": "$19",
+"d": ""
+}
+]
+},
+{
+"c": "Oliva",
+"items": [
+{
+"n": "Serie V Melanio Belicoso",
+"p": "$40",
+"d": ""
+},
+{
+"n": "Connecticut Reserve Toro",
+"p": "$12",
+"d": ""
+},
+{
+"n": "Connecticut Reserve Toro",
+"p": "$120",
+"d": "Box"
+},
+{
+"n": "Serie V Natural Belicoso",
+"p": "$12",
+"d": ""
+}
+]
+},
+{
+"c": "Padrón",
+"items": [
+{
+"n": "1964 No. 4 Natural",
+"p": "$23",
+"d": "6.5 x 60"
+},
+{
+"n": "2000 Maduro",
+"p": "$18",
+"d": ""
+},
+{
+"n": "Dámaso No. 12 Robusto",
+"p": "$27",
+"d": ""
+},
+{
+"n": "Family Reserve No. 45 Natural",
+"p": "$32",
+"d": ""
+}
+]
+},
+{
+"c": "Perdomo",
+"items": [
+{
+"n": "10th Anniversary Champagne Connecticut Epicure",
+"p": "$18",
+"d": "6 x 54"
+},
+{
+"n": "10th Anniversary Champagne Maduro Super Toro",
+"p": "$20",
+"d": "6 x 60"
+}
+]
+},
+{
+"c": "Rocky Patel",
+"items": [
+{
+"n": "1961 Vintage Aged 10 Year Torpedo",
+"p": "$16",
+"d": ""
+},
+{
+"n": "Emerald Toro",
+"p": "$17",
+"d": "6.5 x 52"
+},
+{
+"n": "Gold Label Toro",
+"p": "$16",
+"d": ""
+},
+{
+"n": "The Sixty",
+"p": "$35",
+"d": "6 x 60"
+},
+{
+"n": "White Label Aged 10 Years Toro",
+"p": "$15",
+"d": "6.5 x 52"
+},
+{
+"n": "Sungrown Toro",
+"p": "$10",
+"d": ""
+},
+{
+"n": "Sungrown Toro",
+"p": "$190",
+"d": "Box"
+},
+{
+"n": "White Label Aged 10 Years Sixty",
+"p": "$25",
+"d": ""
+}
+]
+},
+{
+"c": "Romeo y Julieta",
+"items": [
+{
+"n": "1875 Cedro Deluxe",
+"p": "$17",
+"d": ""
+},
+{
+"n": "1875 Churchill",
+"p": "$12",
+"d": ""
+},
+{
+"n": "Reserva Real Nicaragua Toro",
+"p": "$11",
+"d": ""
+},
+{
+"n": "Reserva Real Toro",
+"p": "$12",
+"d": ""
+}
+]
+}
+],
+"pairings": [
+{
+"cigar": "Padrón 1964 No. 4 Natural",
+"pour": "Old-Fashioned",
+"why": "Cocoa and coffee in the Padrón meet demerara and bitters."
+},
+{
+"cigar": "Liga Privada No. 9 Toro",
+"pour": "Penicillin",
+"why": "A full, dark smoke against honey, ginger and an Islay float."
+},
+{
+"cigar": "Ashton Cabinet No. 6",
+"pour": "Espresso Martini",
+"why": "Creamy Connecticut wrapper with espresso and vanilla."
+},
+{
+"cigar": "Arturo Fuente Hemingway Short Story",
+"pour": "The 1775",
+"why": "A short, sweet-spiced smoke with bourbon and cognac."
+}
+],
+"shop": [
+{
+"n": "Trucker hat",
+"p": "$32",
+"o": "One size",
+"d": "Washed cotton front, tan mesh back, snapback closure. The RL leaf and full wordmark embroidered on the panel, gold stitch detail on the brim."
+},
+{
+"n": "Golf balls",
+"p": "$14 – $48",
+"o": "Sleeve of 3 · Dozen",
+"d": "Tour-grade three-piece balls printed with the full Rustic Leaf lockup. The standard closing gift around here."
+}
+],
+"tiers": [],
+"events": [],
+"hours": [
+[
+"Bar · Monday – Thursday",
+"11 AM – 12 AM"
+],
+[
+"Bar · Friday – Saturday",
+"11 AM – 2 AM"
+],
+[
+"Bar · Sunday",
+"11 AM – 5 PM"
+],
+[
+"Spa · Monday – Friday",
+"10 AM – 7 PM"
+]
+],
+"booking": {
+"open": 10,
+"close": 19,
+"step": 30,
+"closedDays": [
+0,
+6
+]
+},
+"contact": {
+"phone": "(956) 432-6427",
+"email": "rusticleafllc@gmail.com",
+"instagram": "https://www.instagram.com/rusticleafspacigarlounge/",
+"facebook": "https://www.facebook.com/rusticleafspacigarlounge",
+"address": "2100 E Griffin Parkway",
+"city": "Mission, TX 78572"
+},
+"cardFee": 4,
+"samples": false
 }

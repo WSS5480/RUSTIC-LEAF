@@ -3,136 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rustic Leaf | Gentlemen's Spa & Cigar Lounge</title>
+<title>Rustic Leaf | Gentlemen's Spa & Cigar Lounge in Mission, TX</title>
+<meta name="description" content="Veteran-owned gentlemen's spa and cigar lounge in Mission, Texas. Barber, hot towel shaves, manicures, pedicures and shoe shine; walk-in humidor and full bar. Book online.">
+<meta property="og:title" content="Rustic Leaf | Gentlemen's Spa & Cigar Lounge">
+<meta property="og:description" content="Get squared away in the chair, then stay for a cigar and a pour. 2100 E Griffin Parkway, Mission, TX.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080706">
 <script src="config.js"></script>
 <link rel="preload" as="image" href="https://rustic-leaf-api.onrender.com/fire.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://rustic-leaf-api.onrender.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["BarOrPub","HealthAndBeautyBusiness"],"name":"Rustic Leaf Gentlemen's Spa & Cigar Lounge","telephone":"+1-956-432-6427","email":"rusticleafllc@gmail.com","address":{"@type":"PostalAddress","streetAddress":"2100 E Griffin Parkway","addressLocality":"Mission","addressRegion":"TX","postalCode":"78572","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"17:00"}],"sameAs":["https://www.instagram.com/rusticleafspacigarlounge/","https://www.facebook.com/rusticleafspacigarlounge"]}
+</script>
 <style>
 /* VOICE: a members' club by the fire — quiet, assured, generous; never loud.
-   IDEA: their own Facebook brand system — black, gold-foil serif, gold script, the RL leaf — set around a live fire.
-   PICTURE: the lounge hearth with a fire burning, gold foil lettering over it; leather, whiskey, cigar-on-wood motifs.
-   COLOUR+TYPE: black, foil gold gradient, cognac leather; Cinzel + Great Vibes script + Montserrat (as in their posts).
-   LAYOUT: full-bleed hearth hero, gold-ruled spa menu with member pricing, booking desk, membership, events, visit. */
-:root{color-scheme:dark;--bg:#080706;--wood:#110d0a;--panel:#16110d;--leather:#a8622f;--gold:#c9a15a;--gold2:#ecd193;
+   IDEA: their own brand system (black, gold foil, gold script, RL leaf) set around a real fire in a marble hearth.
+   PICTURE: the lounge photo with a black-marble and gold fireplace and live fire footage.
+   COLOUR+TYPE: black, foil gold, cognac; Cinzel + Great Vibes + Montserrat.
+   LAYOUT: hearth hero, spa menu, shine ladder, lounge + full drink sheet, humidor + full cigar sheet, booking desk, private hire, membership, shop, visit, FAQ. */
+:root{color-scheme:dark;--bg:#080706;--wood:#110d0a;--panel:#16110d;--panel2:#1c1611;--gold:#c9a15a;--gold2:#ecd193;
 --foil:linear-gradient(100deg,#a87b35 0%,#f3dc9c 28%,#c69a4f 52%,#f6e2a8 72%,#9c7232 100%);--ink:#f1e8d8;--mute:#ad9f8a;--line:#2e241b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .45em;letter-spacing:.02em}
-h2{font-size:clamp(30px,4.2vw,48px);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}h3{font-size:19px;color:var(--gold2)}
-.ital{font-family:"Great Vibes",cursive;font-size:34px;line-height:1;color:var(--gold2);margin:0 0 2px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .45em;letter-spacing:.02em}
+h2{font-size:clamp(30px,4.2vw,48px);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:18px;color:var(--gold2)}
+.ital{font-family:"Great Vibes",cursive;font-size:34px;line-height:1;color:var(--gold2);margin:0 0 4px}
 a{color:inherit}html{scroll-padding-top:76px;scroll-behavior:smooth}
-.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}
-.rule{display:flex;align-items:center;gap:14px;color:var(--gold);margin:0 0 18px}.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.center{text-align:center}.lede{color:var(--mute);max-width:40em;font-size:17px}.center .lede{margin-inline:auto}
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:12px max(4vw,16px);transition:background .3s}
-nav.solid{background:rgba(15,11,9,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.logo b{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Cinzel,serif;font-size:19px;letter-spacing:.06em;line-height:1}.logo small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--gold2);margin-top:3px}
-nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}nav .links a:hover{color:var(--gold2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--gold);background:var(--foil);color:#1a120b;font:600 13.5px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px;transition:background .2s}
-.btn:hover{filter:brightness(1.12)}.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:rgba(201,162,74,.15)}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}
+.center{text-align:center}.lede{color:var(--mute);max-width:42em;font-size:16.5px}.center .lede{margin-inline:auto}
+.fine{font-size:13px;color:var(--mute)}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--gold);background:var(--foil);color:#1a120b;font:600 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px;transition:filter .2s}
+.btn:hover{filter:brightness(1.12)}.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:rgba(201,162,74,.14)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}.center .btns{justify-content:center}
+/* nav */
+nav.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.solid{background:rgba(8,7,6,.95);backdrop-filter:blur(8px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Cinzel,serif;font-size:19px;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--gold2);margin-top:3px}
+nav .links{display:flex;gap:18px}nav .links a{text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.04em}nav .links a:hover{color:var(--gold2)}
+.menu-btn{display:none;width:46px;height:46px;border:1px solid var(--line);background:rgba(8,7,6,.6);color:var(--gold2);border-radius:2px;cursor:pointer;font-size:20px}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(8,7,6,.98);display:none;flex-direction:column;padding:80px 28px 28px;gap:4px}
+.drawer.on{display:flex}.drawer a{font:600 22px Cinzel,serif;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.drawer .x{position:absolute;top:14px;right:16px}
 /* hero */
 .hero{position:relative;height:min(100vh,980px);min-height:600px;overflow:hidden;background:#000}
-.stage{position:absolute;left:50%;top:50%;width:max(100%,calc(min(100vh,980px)*1.3333));aspect-ratio:2016/1512;transform:translate(-50%,-50%)}
-.stage{top:0;transform:translate(-50%,-12%)}
+.stage{position:absolute;left:50%;top:0;width:max(100%,calc(min(100vh,980px)*1.3333));aspect-ratio:2016/1512;transform:translate(-50%,-12%)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.82) contrast(1.1)}
-#firevid{position:absolute;left:37.9%;top:35.85%;width:25%;height:22.15%;display:block}
+.glow{position:absolute;left:20%;top:18%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,140,50,.32),rgba(255,110,30,.12) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
 #mantel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#firevid{overflow:hidden;background:#120603 url(https://rustic-leaf-api.onrender.com/fire.jpg) 50% 62%/cover no-repeat}
+#firevid{position:absolute;left:37.9%;top:35.85%;width:25%;height:22.15%;overflow:hidden;background:#120603 url(https://rustic-leaf-api.onrender.com/fire.jpg) 50% 62%/cover no-repeat}
 #firevid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:contrast(1.06) saturate(1.05)}
 #firevid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 16px rgba(0,0,0,.85),inset 10px 0 14px rgba(0,0,0,.6),inset -10px 0 14px rgba(0,0,0,.6)}
-.glow{position:absolute;left:20%;top:18%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,140,50,.32),rgba(255,110,30,.12) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 13%,transparent 50%,rgba(8,7,6,.94) 84%,var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 13%,transparent 50%,rgba(8,7,6,.94) 84%,var(--bg));pointer-events:none}
 .hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(14px,3vh,36px);text-align:center;padding:0 18px}
 .hero h1{font-size:clamp(40px,6.6vw,80px);margin:0;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 18px rgba(0,0,0,.8))}
-.hero .script{font-family:'Great Vibes',cursive;font-size:clamp(30px,3.6vw,44px);color:#f4e2ae;margin:-8px 0 0;line-height:1}
-.hero .sub{font-family:Cinzel,serif;letter-spacing:.22em;font-size:clamp(12px,1.5vw,16px);color:var(--gold2);margin:10px 0 18px}
-.hero p.tag{max-width:36em;margin:0 auto 22px;color:#ddd1bd;font-size:17px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.soon{display:inline-block;border:1px solid rgba(236,209,147,.5);color:var(--gold2);font-size:13px;letter-spacing:.08em;padding:5px 14px;margin-bottom:14px;background:rgba(0,0,0,.35)}
-/* pillars */
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line);background:var(--wood)}
-.pillar{padding:34px clamp(18px,3vw,40px);text-align:center;border-left:1px solid var(--line)}.pillar:first-child{border:0}
-.pillar svg{width:38px;height:38px;color:var(--gold);margin-bottom:10px}.pillar p{color:var(--mute);margin:0}
-/* lounge */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.frame{position:relative;border:1px solid var(--gold);padding:10px}.frame img{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;filter:brightness(1.15)}
-.frame .cap{position:absolute;left:24px;bottom:24px;background:rgba(15,11,9,.85);padding:8px 14px;font-size:14px;color:var(--gold2)}
-.feat{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
-.feat b{display:block;font-family:Cinzel,serif;font-size:15px;color:var(--gold2);letter-spacing:.04em;margin-bottom:2px}.feat span{color:var(--mute);font-size:15px}
-/* spa menu */
-.spa{background:radial-gradient(ellipse at 50% 0,rgba(168,98,47,.22),transparent 60%),repeating-linear-gradient(90deg,#120c08 0 3px,#160f0a 3px 7px,#100a07 7px 12px),#0e0a07;border-block:1px solid var(--line)}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:26px 0 30px}
-.tab{min-height:44px;padding:0 18px;background:transparent;border:1px solid rgba(236,209,147,.35);color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer;border-radius:2px}
+.hero .sub{font-family:Cinzel,serif;letter-spacing:.22em;font-size:clamp(12px,1.5vw,16px);color:var(--gold2);margin:10px 0 6px}
+.hero .script{font-family:"Great Vibes",cursive;font-size:clamp(30px,3.6vw,44px);color:#f4e2ae;margin:0 0 18px;line-height:1.1}
+.badge{display:inline-block;border:1px solid rgba(236,209,147,.5);color:var(--gold2);font-size:12.5px;letter-spacing:.1em;padding:5px 14px;margin-bottom:14px;background:rgba(0,0,0,.4)}
+/* strip + pillars */
+.strip{padding:22px 18px;text-align:center;border-block:1px solid var(--line);font-size:12px;letter-spacing:.3em;color:var(--gold2)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px}
+.pillar{border-top:1px solid var(--gold);padding-top:18px}.pillar h3{font-size:22px;margin-bottom:6px}.pillar p{color:var(--mute);margin:0 0 10px}
+.pillar a{color:var(--gold2);font-weight:600;font-size:13px;letter-spacing:.08em;text-decoration:none}
+/* menus */
+.wood{background:radial-gradient(ellipse at 50% 0,rgba(168,98,47,.22),transparent 60%),repeating-linear-gradient(90deg,#120c08 0 3px,#160f0a 3px 7px,#100a07 7px 12px),#0e0a07;border-block:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:24px 0 28px}
+.tab{min-height:44px;padding:0 16px;background:transparent;border:1px solid rgba(236,209,147,.35);color:var(--ink);font:600 13.5px Montserrat,sans-serif;cursor:pointer;border-radius:2px}
 .tab[aria-selected=true]{background:var(--foil);color:#1a120b;border-color:var(--gold)}
-.menu{max-width:860px;margin:0 auto}
-.mhead,.item{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:14px;align-items:baseline}
-.mhead{font-size:12.5px;letter-spacing:.1em;color:var(--gold2);padding-bottom:8px;border-bottom:1px solid rgba(236,209,147,.4)}
-.mhead span+span,.item .p{text-align:right}
-.item{padding:16px 0;border-bottom:1px dotted rgba(236,209,147,.3)}
-.item h3{font-size:17px;margin:0 0 3px}.item small{color:var(--mute);font-size:14px;display:block}.item .t{color:var(--gold2);font-size:13px}
-.item .p{font-weight:700;white-space:nowrap}.item .p.m{color:var(--gold2)}
-.fine{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
-.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:980px;margin:40px auto 0}
-.pkc{border:1px solid rgba(236,209,147,.45);padding:26px;background:rgba(0,0,0,.45);text-align:center}
-.pkc .pr{font-family:Cinzel,serif;font-size:30px;color:var(--gold2)}.pkc p{color:var(--mute);margin:8px 0 16px;font-size:15px}
+.menu{max-width:880px;margin:0 auto}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:15px 0;border-bottom:1px dotted rgba(236,209,147,.28);align-items:baseline}
+.item h3{font-size:16.5px;margin:0;color:var(--ink);font-family:Cinzel,serif}.item .p{font-weight:700;color:var(--gold2);white-space:nowrap;text-align:right}
+.item small{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.5}
+.item .bk{grid-column:1/-1;justify-self:start;margin-top:2px;background:none;border:0;color:var(--gold);font:600 12px Montserrat,sans-serif;letter-spacing:.1em;cursor:pointer;padding:6px 0;min-height:32px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+/* shine ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.rung{background:var(--panel);border:1px solid var(--line);padding:18px 14px;text-align:center;position:relative;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;border-radius:2px}
+.rung .shoe{height:46px;margin:0 auto 10px;display:block}
+.rung h3{font-size:15px;margin:0 0 2px}.rung .lv{font-size:12.5px;color:var(--mute)}.rung .p{font:700 22px Cinzel,serif;color:var(--gold2);margin-top:6px}
+.gloss{height:4px;margin-top:10px;background:linear-gradient(90deg,var(--gold),#fff);border-radius:2px}
+/* sheets (full menus) */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none}
+.sheet.on{display:block}
+.sheet header{position:sticky;top:0;z-index:2;background:rgba(8,7,6,.97);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sheet header h2{font-size:22px;margin:0;margin-right:auto}
+.sheet .body{max-width:960px;margin:0 auto;padding:18px max(4vw,16px) 80px}
+.sheet input[type=search]{width:min(320px,100%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.chip{min-height:38px;padding:6px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer;border-radius:2px;text-align:left}
+.chip[aria-pressed=true]{border-color:var(--gold);background:rgba(201,162,74,.18)}
+.chip small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.grp>h3{font-size:20px;margin:26px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
+/* pairings */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.pair{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);padding:20px}
+.pair .plus{color:var(--gold);font:600 22px Cinzel,serif;line-height:1;margin:6px 0}
+.pair b{display:block;font-family:Cinzel,serif;color:var(--ink);font-size:16px}.pair p{color:var(--mute);font-size:14px;margin:10px 0 0}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}.stat div b{display:block;font:700 34px Cinzel,serif;color:var(--gold2);line-height:1}.stat div span{font-size:13px;color:var(--mute)}
+.brands{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;color:var(--mute);font-size:13.5px}.brands span::after{content:"·";margin-left:14px;color:var(--gold)}.brands span:last-child::after{content:""}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:28px;align-items:start;margin-top:30px}
-.step{margin-bottom:26px}.lbl{display:block;font-family:Cinzel,serif;font-size:15px;letter-spacing:.06em;color:var(--gold2);margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:46px;padding:9px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer;text-align:left;border-radius:2px}
-.chip small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.chip[aria-pressed=true]{border-color:var(--gold);background:rgba(201,162,74,.16)}
-.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-input,select{width:100%;min-height:48px;font:16px Montserrat,sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:2px}
-label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.step{margin-bottom:24px}.lbl{display:block;font-family:Cinzel,serif;font-size:15px;letter-spacing:.06em;color:var(--gold2);margin-bottom:10px}
+.grpname{width:100%;font-size:12px;letter-spacing:.14em;color:var(--mute);margin:8px 0 2px}
+input,select,textarea{width:100%;min-height:48px;font:16px Montserrat,sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:2px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:6px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .ticket{position:sticky;top:90px;background:var(--wood);border:1px solid var(--gold);padding:26px}
-.ticket h3{color:var(--gold2)}.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.ln .p{white-space:nowrap}.tot{font-size:20px;font-weight:700;border:0;padding-top:14px}
-.empty{color:var(--mute)}.err{color:#f08a65;font-weight:600;min-height:1.5em}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln .p{white-space:nowrap}
+.tot{font-size:20px;font-weight:700;border:0;padding-top:14px}
+.empty{color:var(--mute)}.err{color:#f08a65;font-weight:600;min-height:1.5em}.ok{color:var(--gold2);font-weight:600;min-height:1.5em}
 .done{display:none}.done.on{display:block}
-.mem-tog{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:14px;color:var(--mute)}
-.mem-tog input{width:20px;min-height:20px;accent-color:var(--gold)}
-/* membership */
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.tier{border:1px solid var(--line);background:var(--panel);padding:30px 26px;display:flex;flex-direction:column}
-.tier.best{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,162,74,.12),var(--panel) 40%)}
-.tier .pr{font-family:Cinzel,serif;font-size:34px;color:var(--gold2);margin:4px 0 12px}.tier .pr small{font-size:15px;color:var(--mute);font-family:Montserrat}
-.tier ul{list-style:none;padding:0;margin:0 0 22px;flex:1}.tier li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.flag{align-self:flex-start;font-size:12px;letter-spacing:.08em;background:var(--foil);color:#1a120b;padding:3px 10px;margin-bottom:10px}
-/* events */
-.events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
-.ev{background:var(--panel);border-top:2px solid var(--gold);padding:22px}.ev .w{color:var(--gold2);font-size:13.5px;font-weight:700;letter-spacing:.05em}
-.ev h3{font-size:17px;margin:6px 0}.ev p{margin:0;color:var(--mute);font-size:15px}
-.private{margin-top:22px;border:1px solid var(--line);padding:24px;background:var(--wood)}
-.prf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;margin-top:16px}.vh{position:absolute;left:-9999px}
-@media(max-width:800px){.prf{grid-template-columns:minmax(0,1fr)}}
-/* visit */
-.visit{background:var(--wood);border-top:1px solid var(--line)}
-.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:10px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right;white-space:nowrap}
-.list{display:flex;gap:10px;margin-top:14px}.list input{flex:1}
-footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
-.sample{font-size:12.5px;color:var(--mute);font-style:italic}
-@media(max-width:900px){nav .links{display:none}.book,.split{grid-template-columns:minmax(0,1fr)}.ticket{position:static}.tiers,.events{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){.hero{min-height:640px}.stage{transform:translate(-50%,-10%)}.pillars,.tiers,.events,.row2,.feat{grid-template-columns:minmax(0,1fr)}.pillar{border-left:0;border-top:1px solid var(--line)}
-.mhead,.item{grid-template-columns:minmax(0,1fr) 64px 64px;gap:8px}.hero{min-height:620px}.logo small{display:none}}
+/* hire / membership / shop / visit */
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:20px 0}
+.room{background:var(--panel);border:1px solid var(--line);padding:20px}.room b{display:block;font:700 40px Cinzel,serif;color:var(--gold2);line-height:1}.room span{color:var(--mute);font-size:14px}
+.occ{color:var(--mute);font-size:14px;letter-spacing:.04em}
+.form{display:grid;gap:12px}
+.perks{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}.perks li{padding-left:26px;position:relative}.perks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--gold)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.tier{border:1px solid var(--line);background:var(--panel);padding:24px}.tier .pr{font:700 30px Cinzel,serif;color:var(--gold2)}
+.goods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.good{background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:6px}
+.good .art{height:150px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a1f14,#0d0a08);border:1px solid var(--line);margin-bottom:8px}
+.good .p{font:700 22px Cinzel,serif;color:var(--gold2)}.good .o{color:var(--mute);font-size:13px}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.ev{background:var(--panel);border-top:2px solid var(--gold);padding:20px}.ev .w{color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.06em}.ev p{color:var(--mute);margin:6px 0 0;font-size:14.5px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:11px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right;white-space:nowrap}
+.map{border:1px solid var(--gold);padding:8px;background:var(--panel)}.map iframe{display:block;width:100%;height:340px;border:0;filter:grayscale(.4) contrast(1.05) brightness(.85)}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}.rule{background:var(--panel);border:1px solid var(--line);padding:20px}.rule p{color:var(--mute);margin:0}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;list-style:none;padding:14px 30px 14px 0;font:600 16px Cinzel,serif;color:var(--ink);position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:10px;color:var(--gold);font-size:22px}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 14px}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;max-width:760px;margin:22px auto 0}
+footer{border-top:1px solid var(--line);padding:48px max(5vw,18px) 28px;background:#060504}
+.fgrid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px}
+footer h4{font:600 13px Montserrat,sans-serif;letter-spacing:.16em;color:var(--gold2);margin:0 0 12px}
+footer a{display:block;text-decoration:none;color:var(--mute);padding:3px 0;font-size:14px}footer a:hover{color:var(--gold2)}
+footer .legal{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.vh{position:absolute;left:-9999px}
+@media(max-width:1100px){nav .links{display:none}.menu-btn{display:inline-grid;place-items:center}}
+@media(max-width:900px){.book,.split{grid-template-columns:minmax(0,1fr)}.ticket{position:static}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.pillars,.row2,.rooms,.rules,.news{grid-template-columns:minmax(0,1fr)}.hero{min-height:640px}.stage{transform:translate(-50%,-10%)}.logo small{display:none}nav .bk{display:none}.ladder .rung:last-child{grid-column:1/-1}.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav id="nav" aria-label="Main">
+<nav class="top" id="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="Rustic Leaf home">
     <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#a87b35"/><stop offset=".35" stop-color="#f3dc9c"/><stop offset=".7" stop-color="#c69a4f"/><stop offset="1" stop-color="#f6e2a8"/></linearGradient></defs><path d="M23 40C13 32 14 14 33 3c5 14 2 30-10 37Z" fill="url(#fg)" opacity=".9"/><path d="M23 40C25 28 29 15 33 3" stroke="#080706" stroke-width="1" fill="none"/><text x="2" y="26" font-family="Cinzel,serif" font-size="22" font-weight="700" fill="url(#fg)">R</text><text x="12" y="37" font-family="Cinzel,serif" font-size="20" font-weight="700" fill="url(#fg)">L</text></svg>
     <span><b>RUSTIC LEAF</b><small>GENTLEMEN'S SPA &amp; CIGAR LOUNGE</small></span>
   </a>
-  <span class="links"><a href="#lounge">The Lounge</a><a href="#spa">Spa Menu</a><a href="#membership">Membership</a><a href="#events">Events</a><a href="#visit">Visit</a></span>
-  <a class="btn" href="#book">Book Now</a>
+  <span class="links"><a href="#spa">Spa</a><a href="#shine">Shoe Shine</a><a href="#lounge">Lounge</a><a href="#cigars">Cigars</a><a href="#events">Events</a><a href="#membership">Membership</a><a href="#shop">Shop</a><a href="#visit">Visit</a></span>
+  <a class="btn bk" href="#book">Book</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 </nav>
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu">
+  <button class="menu-btn x" id="menuX" aria-label="Close menu" style="display:inline-grid">✕</button>
+  <a href="#spa">Spa</a><a href="#shine">Shoe Shine</a><a href="#lounge">Lounge &amp; Drinks</a><a href="#cigars">Cigars</a><a href="#events">Events &amp; Private Hire</a><a href="#membership">Membership</a><a href="#shop">Shop</a><a href="#visit">Visit</a>
+  <a class="btn" href="#book" style="margin-top:18px;font-family:Montserrat;font-size:13px">Book a service</a>
+</div>
 
 <header class="hero" id="top">
   <div class="stage" aria-hidden="true">
@@ -210,75 +245,78 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
     <div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture poster="https://rustic-leaf-api.onrender.com/fire.jpg"><source src="https://rustic-leaf-api.onrender.com/fire.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/35042279/14844509_960_540_30fps.mp4" type="video/mp4"></video></div>
   </div>
   <div class="copy">
-    <div class="soon">VETERAN-OWNED · MISSION, TEXAS</div>
+    <div class="badge">VETERAN-OWNED · MISSION, TEXAS</div>
     <h1>Rustic Leaf</h1>
     <div class="sub">GENTLEMEN'S SPA &amp; CIGAR LOUNGE</div>
-    <p class="script">Becoming your new favorite spot</p>
-    <div style="height:16px"></div>
-    <div class="btns"><a class="btn" href="#book">Reserve Your Chair</a><a class="btn line" href="#lounge">Explore the Lounge</a></div>
+    <p class="script">Get cleaned up. Stay a while.</p>
+    <div class="btns" style="justify-content:center"><a class="btn" href="#book">Book a service</a><a class="btn line" href="#lounge">See the lounge</a></div>
   </div>
 </header>
 
-<div class="band" style="padding-block:26px;text-align:center;border-top:1px solid var(--line)"><span style="font-family:Montserrat;letter-spacing:.32em;font-size:12.5px;color:var(--gold2)">VETERAN-OWNED &nbsp;•&nbsp; PREMIUM CIGARS &nbsp;•&nbsp; CRAFTED COCKTAILS &nbsp;•&nbsp; PRIVATE ATMOSPHERE</span></div>
-<section class="pillars" aria-label="What we offer">
-  <div class="pillar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="18" width="30" height="6" rx="3"/><path d="M34 18v6M10 18v6"/><path d="M36 14c-2-3 2-5 0-9M31 14c-1-2 1-3 0-6"/></svg><h3>Premium Cigars</h3><p>A curated humidor, leather club chairs, and a fire that's always lit.</p></div>
-  <div class="pillar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 8h20l-2 22a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4Z"/><path d="M11 18h18"/></svg><h3>Crafted Cocktails</h3><p>Bourbon and whiskey poured right, classic cocktails, a private atmosphere.</p></div>
-  <div class="pillar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30 28 8l4 4-22 22Z"/><path d="M24 12l4 4"/><circle cx="31" cy="31" r="4"/></svg><h3>Barber &amp; Spa</h3><p>Hot-towel shaves, cuts, manicures, pedicures, and the shoe shine stand.</p></div>
-</section>
+<div class="strip">VETERAN-OWNED &nbsp;•&nbsp; PREMIUM CIGARS &nbsp;•&nbsp; CRAFTED COCKTAILS &nbsp;•&nbsp; PRIVATE ATMOSPHERE</div>
 
-<section class="band" id="lounge">
-  <div class="wrap split">
-    <div>
-      <p class="ital">Pull up a chair</p>
-      <h2>The Lounge</h2>
-      <p class="lede">Brick, dark wood, and portraits of the greats on the walls. The lounge is built for slow evenings: small circles of leather chairs, a long bar, and a fire in the hearth.</p>
-      <ul class="feat">
-        <li><b>Walk-in Humidor</b><span>Everyday favorites to limited releases, kept at house humidity.</span></li>
-        <li><b>Full Bar</b><span>Spirit flights and classic cocktails, poured by people who know cigars.</span></li>
-        <li><b>Cigar &amp; Pour Pairings</b><span>Ask the bar to match a stick to your glass.</span></li>
-        <li><b>Private Lockers</b><span>Keep your own collection on site. Included with membership.</span></li>
-        <li><b>Game Nights</b><span>The big games on screen, dominoes and cards at the tables.</span></li>
-        <li><b>Private Room</b><span>For bachelor parties, closings, and client meetings.</span></li>
-      </ul>
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="center"><p class="ital">Relax. Refine. Reconnect.</p><h2>Two things men actually do</h2>
+    <p class="lede">A real barber floor and a walk-in humidor, built as one room in Mission. Get squared away in the chair, then go sit down with a cigar and a pour. Same door, same visit, and nobody is going to move you along.</p></div>
+    <div class="pillars">
+      <div class="pillar"><h3>Refine</h3><p>Straight razors and hot towels, not a trimmer and a rush. Cuts, shaves, beard work, nails and facials on the spa side. All ages welcome.</p><a href="#spa">The spa menu →</a></div>
+      <div class="pillar"><h3>Relax</h3><p>Walk into the humidor and pick something off the wall. Full bar behind you, the game on the far screen, deep chairs, low light, air you can breathe.</p><a href="#lounge">The lounge →</a></div>
+      <div class="pillar"><h3>Reconnect</h3><p>Your own locker in the humidor, members-only nights, and the same faces on a Tuesday. That's what makes it a club.</p><a href="#membership">Membership →</a></div>
     </div>
-    <div class="frame"><svg viewBox="0 0 600 420" role="img" aria-label="Two cigars resting on dark wood" style="display:block;width:100%;height:auto">
- <defs>
-  <filter id="wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .18  0 0 0 0 .09  0 0 0 -2.4 1.9"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <radialGradient id="vig" cx=".55" cy=".45" r=".75"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
-  <linearGradient id="wrap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".35" stop-color="#6b4022"/><stop offset=".8" stop-color="#3b2010"/><stop offset="1" stop-color="#2a160a"/></linearGradient>
-  <linearGradient id="wrap2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b47a45"/><stop offset=".4" stop-color="#90592e"/><stop offset="1" stop-color="#4a2a12"/></linearGradient>
-  <linearGradient id="band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".5" stop-color="#b88a40"/><stop offset="1" stop-color="#6e4b1c"/></linearGradient>
-  <filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000" flood-opacity=".7"/></filter>
- </defs>
- <rect width="600" height="420" fill="#3a2111"/>
- <rect width="600" height="420" fill="#2a170b" filter="url(#wood)"/>
- <g filter="url(#sh)">
-  <g transform="rotate(-18 300 210)"><rect x="70" y="150" width="520" height="54" rx="27" fill="url(#wrap)"/><path d="M90 160 Q300 152 570 160" stroke="#a8713f" stroke-width="2" fill="none" opacity=".5"/><rect x="250" y="148" width="58" height="58" fill="url(#band)"/><rect x="250" y="168" width="58" height="16" fill="#6b1410"/><circle cx="279" cy="176" r="6" fill="#f3dc9c"/></g>
-  <g transform="rotate(12 300 260)"><rect x="-10" y="250" width="470" height="50" rx="25" fill="url(#wrap2)"/><path d="M10 260 Q220 252 440 262" stroke="#d29a5f" stroke-width="2" fill="none" opacity=".45"/></g>
- </g>
- <rect width="600" height="420" fill="url(#vig)"/>
- <text x="300" y="392" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" letter-spacing="5" fill="#ecd193">BECOMING YOUR NEW FAVORITE SPOT</text>
-</svg></div>
   </div>
 </section>
 
-<section class="band spa" id="spa">
+<section class="band wood" id="spa">
   <div class="wrap">
-    <div class="center"><p class="ital">Grooming, the old way</p><h2>The Spa Menu</h2>
-      <p class="lede">Every service comes with a complimentary pour or a cold beer. Members save on every visit.</p></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="menu">
-      <div class="mhead"><span>SERVICE</span><span>GUEST</span><span>MEMBER</span></div>
-      <div id="menuList"></div>
-      <p class="fine">Sample menu and pricing for preview — final menu to be confirmed by Rustic Leaf.</p>
-    </div>
-    <div class="pk" id="pkList"></div>
+    <div class="center"><p class="ital">Squared away in an hour</p><h2>The Men's Spa</h2>
+      <p class="lede">Barbers who cut men's hair all day: describe it once, and by the third visit you won't have to. A cut runs about thirty minutes; a cut with a beard and hot towels, closer to an hour. Standing appointments get the good slots; walk in anyway if you're passing.</p></div>
+    <div class="tabs" role="tablist" id="spaTabs"></div>
+    <div class="menu" id="spaList"></div>
+    <p class="fine center" id="cashNote" style="margin-top:18px"></p>
+    <div class="btns" style="justify-content:center;margin-top:8px"><a class="btn" href="#book">Book a service</a></div>
   </div>
 </section>
 
-<section class="band" id="book">
+<section class="band" id="shine">
   <div class="wrap">
-    <div class="center"><p class="ital">Reserve your chair</p><h2>Book an Appointment</h2><p class="lede">Choose your services, your pro, and a time. We'll text you to confirm.</p></div>
+    <div class="split">
+      <div><p class="ital">Bespoke shoe care</p><h2>Shoe Shine</h2>
+        <p class="lede" style="margin:0">Mirror and high-gloss shines done by hand on the spa side, while you wait or while you're in the chair. Boots and exotic leathers welcome.</p>
+        <p class="fine" style="margin-top:12px">Services provided by ShoeShineUS, The Dapper Chaplain.</p></div>
+      <div><p class="fine" style="margin:0 0 6px;letter-spacing:.1em">PICK YOUR SHINE — TAP TO BOOK</p><div class="ladder" id="ladder" style="margin-top:0"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band wood" id="lounge">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="ital">Then nobody rushes you</p><h2>The Lounge</h2>
+        <p class="lede" style="margin:0 0 16px">Find a chair and stay as long as it lasts. Beer, wine, a deep back bar and a signature list built for the humidor. The lounge never needs a reservation.</p>
+        <div class="stat"><div><b id="nDrinks">200+</b><span>pours on the list</span></div><div><b>11</b><span>signature cocktails</span></div><div><b>21+</b><span>in the lounge</span></div></div>
+        <div class="btns"><button class="btn" data-open="drinks">Full drink menu</button><a class="btn line" href="#events">Private hire</a></div></div>
+      <div><h3 style="font-size:20px">Signature Cocktails</h3><div id="sigList"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cigars">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="ital">House to ultra premium</p><h2>The Humidor</h2>
+        <p class="lede" style="margin:0">A cedar-lined walk-in room held at seventy degrees and seventy percent. Walk in and take your time. Everything is single-stick: no box minimum, no membership required. Cutters and a light are on the house.</p>
+        <div class="stat"><div><b>70°</b><span>temperature</span></div><div><b>70%</b><span>humidity</span></div><div><b id="nBrands">19</b><span>makers on the wall</span></div></div>
+        <div class="btns"><button class="btn" data-open="cigars">The cigar list</button></div>
+        <div class="brands" id="brands"></div></div>
+      <div><h3 style="font-size:20px">House pairings</h3><p class="fine" style="margin:0">A stick from the wall and a pour from the bar that belong together.</p><div class="pairs" id="pairs" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band wood" id="book">
+  <div class="wrap">
+    <div class="center"><p class="ital">Reserve your chair</p><h2>Book a Service</h2><p class="lede">Choose your services, your pro, and a time. We'll text you to confirm. Thursday through Saturday fill up first.</p></div>
     <div class="book">
       <form id="form" novalidate onsubmit="return false">
         <div class="step"><span class="lbl">1 · Services</span><div class="chips" id="pickSvc"></div></div>
@@ -292,144 +330,231 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
           <div><label for="nm">Full name</label><input id="nm" autocomplete="name"></div>
           <div><label for="ph">Mobile</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"></div>
         </div>
-        <div class="step"><label for="nt">Notes for your pro (optional)</label><input id="nt" placeholder="Beard style, sensitive skin, boots or dress shoes…"></div>
+        <div class="step"><label for="nt">Notes for your pro (optional)</label><input id="nt" placeholder="Fade length, beard style, boots or dress shoes…"></div>
         <div class="err" id="err" role="alert"></div>
       </form>
       <aside class="ticket" aria-live="polite">
         <div id="tk">
           <h3>Your Visit</h3>
           <div id="lines"><p class="empty">No services selected.</p></div>
-          <div class="ln tot"><span>Estimated</span><span class="p" id="tot">$0</span></div>
-          <p class="empty" id="dur" style="font-size:14px">About 0 min</p>
-          <label class="mem-tog"><input type="checkbox" id="mem"> I'm a member</label>
-          <button class="btn" type="button" id="go" style="width:100%;margin-top:14px">Request Appointment</button>
-          
+          <div class="ln tot"><span>Cash price</span><span class="p" id="tot">$0</span></div>
+          <p class="empty" id="dur" style="font-size:14px;margin:4px 0 0">About 0 min</p>
+          <p class="fine" id="cardNote" style="margin:4px 0 0"></p>
+          <button class="btn" type="button" id="go" style="width:100%;margin-top:16px">Request appointment</button>
+          <p class="fine" style="margin:12px 0 0">Prefer to call? <a href="tel:+19564326427" class="phoneLink">(956) 432-6427</a></p>
         </div>
-        <div class="done" id="done">
-          <h3>You're on the book.</h3>
-          <p id="doneTxt"></p>
-          <button class="btn line" type="button" id="again" style="width:100%">Book Another</button>
-        </div>
+        <div class="done" id="done"><h3>You're on the book.</h3><p id="doneTxt"></p><button class="btn line" type="button" id="again" style="width:100%">Book another</button></div>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="band" id="membership" style="background:var(--wood);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="center"><p class="ital">For the regulars</p><h2>Membership</h2><p class="lede">A locker in the humidor, a standing chair, and first call on every event.</p></div>
-    <div class="tiers" id="tierList"></div>
-    <p class="fine" style="color:var(--mute)">Sample tiers for preview.</p>
-  </div>
-</section>
-
 <section class="band" id="events">
   <div class="wrap">
-    <div class="center"><p class="ital">On the calendar</p><h2>Evenings at Rustic Leaf</h2></div>
-    <div class="events" id="evList"></div>
-    <div class="private">
-      <div><h3 style="margin:0 0 4px">Book the Private Room</h3><span style="color:var(--mute)">Bachelor parties, closings, client dinners, groom's parties. Cigars, bar and grooming packages for your group.</span></div>
-      </div>
-    <form class="prf" id="prForm" onsubmit="return false"><label for="prName" class="vh">Name</label><input id="prName" placeholder="Your name" autocomplete="name"><label for="prContact" class="vh">Phone or email</label><input id="prContact" placeholder="Phone or email"><label for="prMsg" class="vh">Details</label><input id="prMsg" placeholder="Date, group size, occasion"><button class="btn" type="button" id="prSend">Inquire</button></form>
-    <p id="prOut" style="color:var(--gold2);min-height:1.5em;margin:8px 0 0"></p>
+    <div class="center"><p class="ital">Nights here, or the whole room</p><h2>Events &amp; Private Hire</h2>
+      <p class="lede">Tastings and pairing dinners on the calendar, and a room you can take over for yours.</p></div>
+    <div class="evs" id="evList"></div>
+    <div class="split" style="margin-top:40px;align-items:start">
+      <div><h3 style="font-size:24px">Take the room</h3>
+        <p style="color:var(--mute)">The private members room seats twenty around leather and low tables, with its own screens and a door that closes. For anything larger, buy out the whole lounge: humidor, bar and sports room. Bar on a tab or a set package; food catered from Valley kitchens we work with, or bring your own. A cigar attendant can work the humidor for your table.</p>
+        <div class="rooms"><div class="room"><b>20</b><span>Private members room · seated</span></div><div class="room"><b>60</b><span>Full buyout · standing</span></div></div>
+        <p class="occ">Birthdays · Closings · Groom's parties · Client entertaining · Retirements</p></div>
+      <div class="ticket" style="position:static"><h3>Tell us the date</h3><p class="fine" style="margin-top:0">We answer within a day with availability, minimums and a food list. Nothing is held until you confirm.</p>
+        <form class="form" id="hireForm" onsubmit="return false">
+          <div class="row2"><div><label for="hName">Name</label><input id="hName" autocomplete="name"></div><div><label for="hContact">Phone or email</label><input id="hContact"></div></div>
+          <div class="row2"><div><label for="hDate">Date</label><input id="hDate" type="date"></div><div><label for="hSize">Guests</label><select id="hSize"><option>Up to 10</option><option>11 – 20 (members room)</option><option>21 – 40</option><option>41 – 60 (full buyout)</option></select></div></div>
+          <div><label for="hMsg">Occasion and details</label><textarea id="hMsg" placeholder="Groom's party, cigars for the table, catering…"></textarea></div>
+          <button class="btn" type="button" id="hSend">Send inquiry</button><p class="ok" id="hOut"></p>
+        </form></div>
+    </div>
   </div>
 </section>
 
-<section class="band visit" id="visit">
+<section class="band wood" id="membership">
   <div class="wrap split">
-    <div>
-      <p class="ital">Find us</p><h2>Visit</h2>
-      <p style="font-size:20px;margin:0 0 6px">2100 E. Griffin Parkway<br>Mission, Texas 78572</p>
-      <p style="color:var(--mute)">On Griffin Parkway (FM 495), between Shary and Taylor. Parking on site.</p>
-      <div class="btns" style="justify-content:flex-start;margin-top:18px"><a class="btn" href="https://maps.google.com/?q=2100+E+Griffin+Pkwy+Mission+TX+78572">Get Directions</a><a class="btn line" href="https://www.facebook.com/rusticleafspacigarlounge">Facebook</a></div>
-      <form class="list" id="list" onsubmit="return false"><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="Email for opening night news"><button class="btn" type="button" id="join">Join</button></form>
-      <p id="joined" style="color:var(--gold2);min-height:1.5em"></p>
+    <div><p class="ital">For the regulars</p><h2>Keep your cigars here</h2>
+      <p class="lede" style="margin:0">Membership is how the room becomes yours: a locker in the humidor, members-only nights, and first call on the good slots.</p>
+      <ul class="perks"><li>Your own locker in the walk-in humidor, held at 70° and 70%</li><li>Members-only nights: distillery reps, box releases and pairing dinners</li><li>First call on standing spa appointments</li><li>Bring a guest to members' evenings</li></ul>
+      <div class="tiers" id="tierList"></div></div>
+    <div class="ticket" style="position:static"><h3 id="memHead">Memberships are coming soon</h3><p class="fine" style="margin-top:0">Join the founding list and we'll call you before they open to the public.</p>
+      <form class="form" id="memForm" onsubmit="return false">
+        <div><label for="mName">Name</label><input id="mName" autocomplete="name"></div>
+        <div><label for="mContact">Phone or email</label><input id="mContact"></div>
+        <button class="btn" type="button" id="mSend">Put me on the list</button><p class="ok" id="mOut"></p>
+      </form></div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <div class="center"><p class="ital">A short rack</p><h2>Rustic Leaf Goods</h2><p class="lede">Things worth wearing out of here. Ships from Mission, or reserve and pick up at the front desk. More coming: shirts, cutters, ashtrays.</p></div>
+    <div class="goods" id="goods"></div>
+  </div>
+</section>
+
+<section class="band wood" id="visit">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div><p class="ital">Find us</p><h2>Visit</h2>
+        <p style="font-size:20px;margin:0 0 6px" id="addr">2100 E Griffin Parkway<br>Mission, Texas 78572</p>
+        <p style="color:var(--mute)">Spa on one side, cigar lounge on the other. Parking out front: no valet, no meter. If you end up in the wrong lot, call the desk and we'll talk you in.</p>
+        <table class="hours"><tbody id="hrs"></tbody></table>
+        <div class="btns" style="margin-top:20px"><a class="btn" id="dirLink" href="https://www.google.com/maps/dir/?api=1&destination=Rustic+Leaf+2100+E+Griffin+Pkwy+Mission+TX+78572">Get directions</a><a class="btn line phoneLink" href="tel:+19564326427">Call (956) 432-6427</a></div>
+        <p class="fine" style="margin-top:14px"><a id="emailLink" href="mailto:rusticleafllc@gmail.com">rusticleafllc@gmail.com</a> · <a id="igLink" href="https://www.instagram.com/rusticleafspacigarlounge/">Instagram</a> · <a href="https://www.facebook.com/rusticleafspacigarlounge">Facebook</a></p></div>
+      <div class="map"><iframe title="Map to Rustic Leaf" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=2100+E+Griffin+Pkwy,+Mission,+TX+78572&output=embed"></iframe></div>
     </div>
-    <div>
-      <table class="hours"><tbody id="hrs"></tbody></table>
-      <p class="sample sample-tag">Hours from Rustic Leaf's Facebook page. Friday lounge hours to confirm.</p>
+    <h3 style="font-size:24px;margin-top:48px">House rules: two rooms, two policies</h3>
+    <div class="rules">
+      <div class="rule"><h3>The lounge · 21 and up</h3><p>We sell tobacco and serve alcohol in this room, so bring ID every time, no matter your age. No exceptions at the door.</p></div>
+      <div class="rule"><h3>The spa · all ages</h3><p>Haircuts for kids, shaves for their dads. Minors stay on the spa side; they just can't come through to the lounge.</p></div>
     </div>
   </div>
 </section>
 
-<footer><a href="admin.html" style="float:right;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:4px 12px">Admin</a>© Rustic Leaf · Gentlemen's Spa &amp; Cigar Lounge · Mission, Texas<br>You must be 21 or older to purchase tobacco or alcohol. Please enjoy responsibly.</footer>
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="center"><p class="ital">First visit</p><h2>What to expect</h2></div>
+    <details><summary>Do I need an appointment?</summary><p>For the spa, booking ahead is the safe move: Thursday through Saturday fill up and standing appointments take the good slots. Walk in anyway if you're passing; if there's a chair open, it's yours. The lounge never needs a reservation.</p></details>
+    <details><summary>How long should I plan for?</summary><p>An hour for a service, two if you're staying for a cigar afterward. Most people do.</p></details>
+    <details><summary>Can I bring my son?</summary><p>Yes. The spa side has no age restriction. The lounge is 21 and up, ID every time.</p></details>
+    <details><summary>Are prices cash or card?</summary><p id="faqCard">Prices shown are cash prices. Card payments are 4% more.</p></details>
+    <details><summary>Can I buy a whole box of cigars?</summary><p>Yes. Everything is sold single-stick, and several cigars are also sold by the box. Ask in the humidor.</p></details>
+    <details><summary>Do you host private events?</summary><p>The members room seats twenty; a full buyout takes up to sixty standing. <a href="#events" style="color:var(--gold2)">Send an inquiry</a> or call the desk.</p></details>
+  </div>
+</section>
+
+<section class="band wood" style="padding-block:56px">
+  <div class="wrap center"><p class="ital">Don't miss out</p><h2 style="font-size:clamp(26px,3.4vw,38px)">Box releases, tastings and members' nights</h2>
+    <form class="news" id="newsForm" onsubmit="return false"><label class="vh" for="nName">First name</label><input id="nName" placeholder="First name" autocomplete="given-name"><label class="vh" for="nEmail">Email</label><input id="nEmail" type="email" placeholder="Email address" autocomplete="email"><button class="btn" type="button" id="nSend">Subscribe</button></form>
+    <p class="ok" id="nOut"></p></div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div><a class="logo" href="#top" style="padding:0;margin-bottom:12px"><span><b>RUSTIC LEAF</b><small>GENTLEMEN'S SPA &amp; CIGAR LOUNGE</small></span></a><p style="color:var(--mute);font-size:14px;margin:0">Veteran-owned. A barber chair, a walk-in humidor and a full bar under one roof in Mission, Texas.</p></div>
+    <div><h4>EXPLORE</h4><a href="#spa">Spa</a><a href="#shine">Shoe Shine</a><a href="#" data-open="drinks">Drink Menu</a><a href="#" data-open="cigars">Cigar List</a><a href="#events">Events</a><a href="#membership">Membership</a><a href="#shop">Shop</a></div>
+    <div><h4>HOURS</h4><div id="fhrs" style="font-size:14px;color:var(--mute)"></div></div>
+    <div><h4>FIND US</h4><a href="https://www.google.com/maps/dir/?api=1&destination=Rustic+Leaf+2100+E+Griffin+Pkwy+Mission+TX+78572">2100 E Griffin Parkway<br>Mission, TX 78572</a><a class="phoneLink" href="tel:+19564326427">(956) 432-6427</a><a href="https://www.instagram.com/rusticleafspacigarlounge/">Instagram</a><a href="https://www.facebook.com/rusticleafspacigarlounge">Facebook</a></div>
+  </div>
+  <div class="legal"><span>© <span id="yr">2026</span> Rustic Leaf LLC · Mission, Texas · The lounge is 21+. Please enjoy responsibly.</span><a href="admin.html" style="display:inline;padding:0">Staff</a></div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <header><button class="btn line" id="sheetBack" style="min-height:40px;padding:0 14px">← Back</button><h2 id="sheetTitle">Menu</h2><label class="vh" for="q">Search</label><input type="search" id="q" placeholder="Search…"></header>
+  <div class="body"><p class="fine" id="sheetNote" style="margin-top:0"></p><div class="chips" id="sheetCats"></div><div id="sheetList"></div></div>
+</div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const API=window.RL_API||"";
-let C=null,SVC=[],PK=[],PROS={},cats=[],cur="";
-const st={svc:new Set(),pro:{},time:null,taken:{}};
+let C=null;const st={svc:new Set(),pro:{},time:null,taken:{}};
+const SPA_TABS=["Barber & Grooming","Hand & Foot Care","Add-ons"];let spaTab=SPA_TABS[0];
 const fmtT=(h,m)=>`${h>12?h-12:h}:${m<10?"0"+m:m} ${h>=12?"PM":"AM"}`;
-function drawMenu(){
- $("#tabs").innerHTML=cats.map(c=>`<button class="tab" role="tab" type="button" data-c="${esc(c)}" aria-selected="${c===cur}">${esc(c)}</button>`).join("");
- const pk=cur==="Packages";
- $("#menuList").innerHTML=(pk?PK.map(p=>({n:p.n,d:p.d,g:+p.p,m:Math.round(+p.p*.8),t:null})):SVC.filter(s=>s.c===cur)).map(s=>`<div class="item"><div><h3>${esc(s.n)}</h3><small>${esc(s.d)}</small>${s.t?`<span class="t">${esc(s.t)} min</span>`:""}</div><div class="p">$${esc(s.g)}</div><div class="p m">$${esc(s.m)}</div></div>`).join("");
+const svcs=()=>C.services||[];
+const cashNote=()=>C.cardFee?`Prices shown are cash prices. Card payments are ${C.cardFee}% more.`:"";
+
+function renderSpa(){
+ $("#spaTabs").innerHTML=SPA_TABS.filter(t=>svcs().some(s=>s.c===t)).map(t=>`<button class="tab" role="tab" type="button" data-t="${esc(t)}" aria-selected="${t===spaTab}">${esc(t)}</button>`).join("");
+ $("#spaList").innerHTML=svcs().filter(s=>s.c===spaTab).map(s=>`<div class="item"><h3>${esc(s.n)}</h3><span class="p">$${esc(s.g)}</span>${s.d?`<small>${esc(s.d)}</small>`:""}<button class="bk" type="button" data-book="${esc(s.id)}">${s.k==="addon"?"ADD TO A BOOKING +":"BOOK THIS →"}</button></div>`).join("");
+ $("#cashNote").textContent=cashNote();
 }
-function render(){
- SVC=C.services||[];PK=C.packages||[];PROS=C.pros||{};
- cats=[...new Set(SVC.map(s=>s.c))];if(PK.length)cats.push("Packages");if(!cats.includes(cur))cur=cats[0];
- drawMenu();
- $("#pkList").innerHTML=PK.map(p=>`<div class="pkc"><h3>${esc(p.n)}</h3><div class="pr">$${esc(p.p)}</div><p>${esc(p.d)}</p><button class="btn line" type="button" data-pk="${esc((p.ids||[]).join(","))}">Book This</button></div>`).join("");
- $("#tierList").innerHTML=(C.tiers||[]).map(t=>`<div class="tier${t.b?" best":""}">${t.b?'<span class="flag">MOST POPULAR</span>':""}<h3>${esc(t.n)}</h3><div class="pr">$${esc(t.p)}<small> / month</small></div><ul>${(t.f||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn${t.b?"":" line"}" href="#visit" data-join="${esc(t.n)}">Join the List</a></div>`).join("");
- $("#evList").innerHTML=(C.events||[]).map(e=>`<div class="ev"><div class="w">${esc(e.w)}</div><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></div>`).join("");
- $("#hrs").innerHTML=(C.hours||[]).map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join("");
- document.querySelectorAll(".fine,.sample-tag").forEach(e=>e.hidden=!C.samples);
- all();slots();
+function shoe(level){const g=["#6b4a2b","#7a5532","#8a6038","#a06f3f","#b98348"][level];return `<svg class="shoe" viewBox="0 0 120 46" aria-hidden="true"><defs><linearGradient id="sh${level}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${.08+level*.12}"/><stop offset=".35" stop-color="${g}"/><stop offset="1" stop-color="#1c120a"/></linearGradient></defs><path d="M6 36c0-8 8-10 18-12l22-4c8-2 14-12 24-12c8 0 10 6 18 10l22 8c6 2 6 10 0 12H12c-4 0-6-1-6-2z" fill="url(#sh${level})"/><path d="M8 40h104" stroke="#000" stroke-width="3" opacity=".6"/>${level>2?`<path d="M40 24c14-3 26-8 36-14" stroke="#fff" stroke-width="2" opacity="${.15*level}" fill="none"/>`:""}</svg>`}
+function renderShine(){const sh=svcs().filter(s=>s.k==="shine");
+ $("#ladder").innerHTML=sh.map((s,i)=>`<button class="rung" type="button" data-book="${esc(s.id)}">${shoe(Math.min(i,4))}<h3>${esc(s.n.replace(/^The /,""))}</h3><div class="lv">${esc(s.d)}</div><div class="p">$${esc(s.g)}</div><div class="gloss" style="opacity:${.2+i*.2};width:${30+i*17}%;margin-inline:auto"></div></button>`).join("")}
+function renderLounge(){const d=C.drinks||[];const sig=d.find(g=>/signature/i.test(g.c));
+ $("#nDrinks").textContent=d.reduce((a,g)=>a+g.items.length,0);
+ $("#sigList").innerHTML=(sig?sig.items.slice(0,6):[]).map(i=>`<div class="item"><h3>${esc(i.n)}</h3><span class="p">${esc(i.p)}</span>${i.d?`<small>${esc(i.d)}</small>`:""}</div>`).join("")+`<button class="bk btn line" style="margin-top:16px" data-open="drinks" data-cat="${esc(sig?sig.c:"")}">All signature cocktails</button>`}
+function renderCigars(){const c=C.cigars||[];$("#nBrands").textContent=c.length;$("#brands").innerHTML=c.map(g=>`<span>${esc(g.c)}</span>`).join("");
+ $("#pairs").innerHTML=(C.pairings||[]).map(p=>`<div class="pair"><b>${esc(p.cigar)}</b><div class="plus">+</div><b>${esc(p.pour)}</b>${p.why?`<p>${esc(p.why)}</p>`:""}</div>`).join("")}
+function renderRest(){
+ $("#evList").innerHTML=(C.events&&C.events.length)?C.events.map(e=>`<div class="ev"><div class="w">${esc(e.w)}</div><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></div>`).join(""):`<div class="ev" style="grid-column:1/-1;text-align:center"><div class="w">CALENDAR</div><h3>Pairing dinners, fight nights and box releases are coming soon</h3><p>Subscribe below or join the members' list to hear first.</p></div>`;
+ const T=C.tiers||[];$("#tierList").innerHTML=T.map(t=>`<div class="tier"><h3>${esc(t.n)}</h3><div class="pr">$${esc(t.p)}<small style="font:400 14px Montserrat;color:var(--mute)"> / month</small></div><ul class="perks">${(t.f||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+ $("#memHead").textContent=T.length?"Join Rustic Leaf":"Memberships are coming soon";
+ $("#goods").innerHTML=(C.shop||[]).map((g,i)=>`<div class="good"><div class="art">${i%2?`<svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="34" fill="#efe9df"/><g fill="#d8d0c2">${Array.from({length:24},(_,k)=>`<circle cx="${45+22*Math.cos(k/24*6.283)}" cy="${45+22*Math.sin(k/24*6.283)}" r="2.6"/>`).join("")}</g><text x="45" y="52" text-anchor="middle" font-family="Cinzel" font-size="20" font-weight="700" fill="#a87b35">RL</text></svg>`:`<svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><path d="M20 52c0-26 18-40 40-40s40 14 40 40z" fill="#3a2c20"/><path d="M60 12c22 0 40 14 40 40H70c0-18-4-34-10-40z" fill="#c9b48e" opacity=".7"/><path d="M14 52h96c4 0 4 8-4 10H22c-10-1-12-10-8-10z" fill="#2a2018"/><text x="42" y="42" font-family="Cinzel" font-size="16" font-weight="700" fill="#c9a15a">RL</text></svg>`}</div><h3>${esc(g.n)}</h3><div class="p">${esc(g.p)}</div><div class="o">${esc(g.o||"")}</div><p style="color:var(--mute);font-size:14px;margin:4px 0 10px">${esc(g.d)}</p><button class="btn line" type="button" data-reserve="${esc(g.n)}" style="margin-top:auto">Reserve for pickup</button></div>`).join("");
+ const H=C.hours||[];$("#hrs").innerHTML=H.map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join("");$("#fhrs").innerHTML=H.map(h=>`<div style="padding:3px 0">${esc(h[0])}<br><span style="color:var(--ink)">${esc(h[1])}</span></div>`).join("");
+ const k=C.contact||{};if(k.phone){const tel="tel:+1"+k.phone.replace(/\D/g,"");$$(".phoneLink").forEach(a=>{a.href=tel;if(/\(\d/.test(a.textContent))a.textContent=a.textContent.replace(/\(\d{3}\) \d{3}-\d{4}/,k.phone)})}
+ if(k.email){$("#emailLink").href="mailto:"+k.email;$("#emailLink").textContent=k.email}
+ $("#faqCard").textContent=cashNote()||"We take cash and card.";$("#cardNote").textContent=C.cardFee?`Card payments are ${C.cardFee}% more.`:"";
 }
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cur=b.dataset.c;drawMenu()}});
-const kinds=()=>[...new Set(SVC.filter(s=>st.svc.has(s.id)).map(s=>s.k))];
-function drawSvc(){$("#pickSvc").innerHTML=SVC.map(s=>`<button type="button" class="chip" data-s="${esc(s.id)}" aria-pressed="${st.svc.has(s.id)}">${esc(s.n)}<small>$${esc(s.g)} · ${esc(s.t)} min</small></button>`).join("")}
-function drawPro(){const k=kinds();if(!k.length){$("#pickPro").innerHTML='<span class="empty">Pick a service first.</span>';return}
- $("#pickPro").innerHTML=k.map(kk=>{const list=PROS[kk]&&PROS[kk].length?PROS[kk]:["Any available"];if(!list.includes(st.pro[kk]))st.pro[kk]=list[0];return list.map(p=>`<button type="button" class="chip" data-k="${esc(kk)}" data-p="${esc(p)}" aria-pressed="${st.pro[kk]===p}">${esc(p)}</button>`).join("")}).join('<span style="flex-basis:100%"></span>')}
+/* full menu sheets: drinks / cigars, with search and category chips */
+let sheetKind=null,sheetCat="";
+function openSheet(kind,cat=""){sheetKind=kind;sheetCat=cat;$("#q").value="";$("#sheetTitle").textContent=kind==="drinks"?"Drink Menu":"Cigar List";
+ $("#sheetNote").textContent=(kind==="drinks"?"Spirits are priced pour to double. ":"Single-stick unless marked Box. Cutters and a light on the house. ")+cashNote();
+ $("#sheet").classList.add("on");document.body.style.overflow="hidden";drawSheet();$("#sheetBack").focus();if(location.hash!=="#"+kind)history.pushState(null,"","#"+kind)}
+function closeSheet(){$("#sheet").classList.remove("on");document.body.style.overflow="";sheetKind=null;if(/^#(drinks|cigars)$/.test(location.hash))history.pushState(null,"",location.pathname+location.search)}
+function drawSheet(){const G=(C[sheetKind]||[]),q=$("#q").value.trim().toLowerCase();
+ $("#sheetCats").innerHTML=`<button class="chip" data-cat="" aria-pressed="${!sheetCat}">All</button>`+G.map(g=>`<button class="chip" data-cat="${esc(g.c)}" aria-pressed="${sheetCat===g.c}">${esc(g.c)}</button>`).join("");
+ const out=G.filter(g=>!sheetCat||g.c===sheetCat).map(g=>{const it=g.items.filter(i=>!q||(g.c+" "+i.n+" "+i.d).toLowerCase().includes(q));return it.length?`<div class="grp"><h3>${esc(g.c)}</h3>${it.map(i=>`<div class="item"><h3>${esc(i.n)}</h3><span class="p">${esc(i.p)}</span>${i.d?`<small>${esc(i.d)}</small>`:""}</div>`).join("")}</div>`:""}).join("");
+ $("#sheetList").innerHTML=out||'<p class="empty" style="padding:30px 0">Nothing matches that. Ask at the bar; the list changes.</p>'}
+/* booking */
+const kinds=()=>[...new Set(svcs().filter(s=>st.svc.has(s.id)&&s.k!=="addon").map(s=>s.k))];
+function drawSvc(){const groups=[...new Set(svcs().map(s=>s.c))];
+ $("#pickSvc").innerHTML=groups.map(g=>`<div class="grpname">${esc(g.toUpperCase())}</div>`+svcs().filter(s=>s.c===g).map(s=>`<button type="button" class="chip" data-s="${esc(s.id)}" aria-pressed="${st.svc.has(s.id)}">${esc(s.n)}<small>$${esc(s.g)} · ${esc(s.t)} min</small></button>`).join("")).join("")}
+function drawPro(){const k=kinds(),P=C.pros||{};if(!k.length){$("#pickPro").innerHTML='<span class="empty">Pick a service first.</span>';return}
+ $("#pickPro").innerHTML=k.map(kk=>{const list=P[kk]&&P[kk].length?P[kk]:["Any available"];if(!list.includes(st.pro[kk]))st.pro[kk]=list[0];return list.map(p=>`<button type="button" class="chip" data-k="${esc(kk)}" data-p="${esc(p)}" aria-pressed="${st.pro[kk]===p}">${esc(p)}</button>`).join("")}).join('<span style="flex-basis:100%"></span>')}
 function slots(){const v=$("#date").value;if(!v||!C){$("#pickTime").innerHTML='<span class="empty">Choose a date first.</span>';return}
- const bk=C.booking||{open:11,close:19,step:30,closedDays:[]},dw=new Date(v+"T12:00").getDay();
- if((bk.closedDays||[]).includes(dw)){$("#pickTime").innerHTML='<span class="empty">The spa is closed that day. Pick another date.</span>';st.time=null;return}
- const now=new Date(),today=v===now.toISOString().slice(0,10),out=[],cap=Math.max(1,(PROS.barber||[1,1]).length-1);
+ const bk=C.booking||{open:10,close:19,step:30,closedDays:[]},dw=new Date(v+"T12:00").getDay();
+ if((bk.closedDays||[]).includes(dw)){$("#pickTime").innerHTML='<span class="empty">The spa is closed that day. The lounge is open; pick another date for the chair.</span>';st.time=null;return}
+ const now=new Date(),today=v===new Date(Date.now()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),out=[],cap=Math.max(1,((C.pros||{}).barber||[1,1]).length-1);
  for(let mins=bk.open*60;mins<bk.close*60;mins+=(+bk.step||30)){const h=Math.floor(mins/60),m=mins%60,t=fmtT(h,m);
   const past=today&&(h*60+m)<=now.getHours()*60+now.getMinutes(),full=(st.taken[t]||0)>=cap;
   out.push(`<button type="button" class="chip" data-t="${t}" ${past||full?"disabled":""} aria-pressed="${st.time===t}">${t}</button>`)}
  $("#pickTime").innerHTML=out.join("")}
-async function loadTaken(){st.taken={};const v=$("#date").value;if(!v||!API&&location.protocol==="file:")return slots();
- try{const r=await fetch(API+"/api/taken?date="+v);if(r.ok)st.taken=await r.json()}catch(e){} slots()}
-function ticket(){const sel=SVC.filter(s=>st.svc.has(s.id)),mem=$("#mem").checked,pr=s=>+(mem?s.m:s.g);
- $("#lines").innerHTML=sel.length?sel.map(s=>`<div class="ln"><span>${esc(s.n)}</span><span class="p">$${pr(s)}</span></div>`).join(""):'<p class="empty">No services selected.</p>';
- $("#tot").textContent="$"+sel.reduce((a,s)=>a+pr(s),0);$("#dur").textContent="About "+sel.reduce((a,s)=>a+(+s.t||0),0)+" min"+(st.time?" · "+st.time:"")}
+async function loadTaken(){st.taken={};const v=$("#date").value;if(v){try{const r=await fetch(API+"/api/taken?date="+v);if(r.ok)st.taken=await r.json()}catch(e){}}slots()}
+function ticket(){const sel=svcs().filter(s=>st.svc.has(s.id));
+ $("#lines").innerHTML=sel.length?sel.map(s=>`<div class="ln"><span>${esc(s.n)}</span><span class="p">$${esc(s.g)}</span></div>`).join(""):'<p class="empty">No services selected.</p>';
+ const tot=sel.reduce((a,s)=>a+(+s.g||0),0);$("#tot").textContent="$"+tot;$("#dur").textContent="About "+sel.reduce((a,s)=>a+(+s.t||0),0)+" min"+(st.time?" · "+st.time:"");
+ $("#cardNote").textContent=C.cardFee&&tot?`By card: $${(tot*(1+C.cardFee/100)).toFixed(2)} (${C.cardFee}% more).`:""}
 const all=()=>{drawSvc();drawPro();ticket()};
-$("#date").min=new Date().toISOString().slice(0,10);
-$("#pickSvc").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const id=b.dataset.s;st.svc.has(id)?st.svc.delete(id):st.svc.add(id);all()});
-$("#pickPro").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;st.pro[b.dataset.k]=b.dataset.p;drawPro()});
-$("#pickTime").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;st.time=b.dataset.t;slots();ticket()});
+function pick(id){st.svc.add(id);all();$("#book").scrollIntoView()}
+async function post(path,body){const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"Could not send");return r.json()}
+async function inquire(kind,contact,name,message,out){if(!contact){out.className="err";out.textContent="Add a phone or email.";return false}
+ try{await post("/api/inquiries",{kind,contact,name,message});out.className="ok";return true}catch(e){out.className="err";out.textContent="Couldn't send that. Please call (956) 432-6427.";return false}}
+
+$("#date").min=new Date().toISOString().slice(0,10);$("#hDate").min=$("#date").min;$("#yr").textContent=new Date().getFullYear();
+document.addEventListener("click",async e=>{const t=e.target.closest("button,a");if(!t)return;
+ if(t.dataset.open){e.preventDefault();openSheet(t.dataset.open,t.dataset.cat||"");return}
+ if(t.dataset.t&&t.closest("#spaTabs")){spaTab=t.dataset.t;renderSpa();return}
+ if(t.dataset.book){pick(t.dataset.book);return}
+ if(t.dataset.s){const id=t.dataset.s;st.svc.has(id)?st.svc.delete(id):st.svc.add(id);all();return}
+ if(t.dataset.p&&t.closest("#pickPro")){st.pro[t.dataset.k]=t.dataset.p;drawPro();return}
+ if(t.dataset.t&&t.closest("#pickTime")){if(t.disabled)return;st.time=t.dataset.t;slots();ticket();return}
+ if(t.dataset.cat!==undefined&&t.closest("#sheetCats")){sheetCat=t.dataset.cat;drawSheet();return}
+ if(t.dataset.reserve){$("#nOut").textContent="";const n=t.dataset.reserve;t.outerHTML=`<form class="form" onsubmit="return false"><label class="vh" for="rs${esc(n.length)}">Phone or email</label><input id="rs${esc(n.length)}" placeholder="Phone or email" data-rfor="${esc(n)}"><button class="btn" type="button" data-rsend="${esc(n)}">Reserve ${esc(n)}</button><p class="ok"></p></form>`;return}
+ if(t.dataset.rsend){const f=t.closest("form"),c=f.querySelector("input").value.trim(),o=f.querySelector("p");if(await inquire("shop",c,"","Reserve for pickup: "+t.dataset.rsend,o)){o.textContent="Reserved. We'll reach out when it's ready at the desk.";f.querySelector("input").value=""}return}
+ if(t.closest(".drawer")&&t.tagName==="A"){$("#drawer").classList.remove("on");$("#menuBtn").setAttribute("aria-expanded","false")}
+});
+$("#menuBtn").onclick=()=>{$("#drawer").classList.add("on");$("#menuBtn").setAttribute("aria-expanded","true");$("#menuX").focus()};
+$("#menuX").onclick=()=>{$("#drawer").classList.remove("on");$("#menuBtn").setAttribute("aria-expanded","false")};
+$("#sheetBack").onclick=closeSheet;$("#q").addEventListener("input",drawSheet);
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#sheet").classList.contains("on"))closeSheet();$("#drawer").classList.remove("on")}});
+addEventListener("popstate",()=>{const h=location.hash.slice(1);if(h==="drinks"||h==="cigars"){if(sheetKind!==h)openSheet(h)}else if(sheetKind){$("#sheet").classList.remove("on");document.body.style.overflow="";sheetKind=null}});
 $("#date").addEventListener("change",()=>{st.time=null;loadTaken();ticket()});
-$("#mem").addEventListener("change",ticket);
-$("#pkList").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;st.svc=new Set(b.dataset.pk.split(",").filter(Boolean));all();$("#book").scrollIntoView()});
 $("#go").addEventListener("click",async()=>{const err=$("#err"),go=$("#go"),nm=$("#nm").value.trim(),ph=$("#ph").value.replace(/\D/g,"");
  if(!st.svc.size)return err.textContent="Choose at least one service.";
+ if(!kinds().length)return err.textContent="Add-ons go with a service. Pick a cut, shave, manicure, pedicure or shine too.";
  if(!$("#date").value||!st.time)return err.textContent="Choose a date and time.";
- if(!nm)return err.textContent="Add your name.";
- if(ph.length<10)return err.textContent="Add a 10-digit mobile number.";
- err.textContent="";go.disabled=true;go.textContent="Sending…";
- const pros={};for(const k of kinds())pros[k]=st.pro[k];
- try{const r=await fetch(API+"/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({services:[...st.svc],pros,date:$("#date").value,time:st.time,name:nm,phone:ph,party:$("#party").value,notes:$("#nt").value,member:$("#mem").checked})});
-  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"Could not book");
+ if(!nm)return err.textContent="Add your name.";if(ph.length<10)return err.textContent="Add a 10-digit mobile number.";
+ err.textContent="";go.disabled=true;go.textContent="Sending…";const pros={};for(const k of kinds())pros[k]=st.pro[k];
+ try{await post("/api/bookings",{services:[...st.svc],pros,date:$("#date").value,time:st.time,name:nm,phone:ph,party:$("#party").value,notes:$("#nt").value,member:false});
   const d=new Date($("#date").value+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  $("#doneTxt").textContent=`${nm}, your request for ${d} at ${st.time} is in. We'll text ${ph.slice(0,3)}-${ph.slice(3,6)}-${ph.slice(6,10)} to confirm. Your first pour is on us.`;
-  $("#tk").style.display="none";$("#done").classList.add("on")}
- catch(e){err.textContent="We couldn't send that just now. Please try again in a moment."}
- finally{go.disabled=false;go.textContent="Request Appointment"}});
+  $("#doneTxt").textContent=`${nm}, your request for ${d} at ${st.time} is in. We'll text ${ph.slice(0,3)}-${ph.slice(3,6)}-${ph.slice(6,10)} to confirm. Stay for a cigar afterward.`;
+  $("#tk").style.display="none";$("#done").classList.add("on")}catch(e){err.textContent="We couldn't send that just now. Please try again or call (956) 432-6427."}
+ finally{go.disabled=false;go.textContent="Request appointment"}});
 $("#again").addEventListener("click",()=>{st.svc.clear();st.pro={};st.time=null;$("#form").reset();all();slots();$("#tk").style.display="";$("#done").classList.remove("on")});
-async function inquire(kind,contact,name,message){const r=await fetch(API+"/api/inquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,contact,name,message})});if(!r.ok)throw 0}
-$("#join").addEventListener("click",async()=>{const v=$("#em").value.trim(),out=$("#joined");if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return out.textContent="Enter a valid email.";
- try{await inquire("list",v,"",$("#em").dataset.tier?("Interested in "+$("#em").dataset.tier+" membership"):"");out.textContent="You're on the list. See you by the fire.";$("#em").value=""}catch(e){out.textContent="Couldn't save that. Try again."}});
-document.addEventListener("click",e=>{const j=e.target.closest("[data-join]");if(j){$("#em").dataset.tier=j.dataset.join;$("#em").placeholder="Email for "+j.dataset.join+" membership";setTimeout(()=>$("#em").focus(),400)}});
-$("#prSend").addEventListener("click",async()=>{const n=$("#prName").value.trim(),c=$("#prContact").value.trim(),m=$("#prMsg").value.trim(),o=$("#prOut");
- if(!c)return o.textContent="Add a phone or email.";try{await inquire("private room",c,n,m);o.textContent="Thanks — we'll reach out to plan it.";$("#prForm").reset()}catch(e){o.textContent="Couldn't send. Try again."}});
+$("#hSend").addEventListener("click",async()=>{const o=$("#hOut");if(await inquire("private room",$("#hContact").value.trim(),$("#hName").value.trim(),[$("#hDate").value&&"Date: "+$("#hDate").value,"Guests: "+$("#hSize").value,$("#hMsg").value.trim()].filter(Boolean).join(" · "),o)){o.textContent="Got it. We'll answer within a day.";$("#hireForm").reset()}});
+$("#mSend").addEventListener("click",async()=>{const o=$("#mOut");if(await inquire("membership",$("#mContact").value.trim(),$("#mName").value.trim(),"Founding members list",o)){o.textContent="You're on the founding list.";$("#memForm").reset()}});
+$("#nSend").addEventListener("click",async()=>{const o=$("#nOut"),em=$("#nEmail").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){o.className="err";o.textContent="Enter a valid email.";return}
+ if(await inquire("list",em,$("#nName").value.trim(),"",o)){o.textContent="You're on the list. See you by the fire.";$("#newsForm").reset()}});
 const nav=$("#nav");const onS=()=>nav.classList.toggle("solid",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
 (async()=>{for(const url of [API+"/api/content","defaults.json"]){try{const r=await fetch(url);if(r.ok){C=await r.json();break}}catch(e){}}
- if(!C)C={services:[],packages:[],pros:{},tiers:[],events:[],hours:[],booking:{open:11,close:19,step:30}};render()})();
+ if(!C)C={services:[],drinks:[],cigars:[],hours:[]};
+ renderSpa();renderShine();renderLounge();renderCigars();renderRest();all();slots();
+ const h=location.hash.slice(1);if(h==="drinks"||h==="cigars")openSheet(h)})();
 
-/* ---- fireplace: real fire footage (Pexels #35042279), served by the API; warm light on the marble follows it ---- */
+/* fireplace: real fire footage (Pexels #35042279) with its still as an instant poster; firelight on the marble follows it */
 const fv=$("#fv"),glow=$("#glow"),flick=document.getElementById("flick");
 fv.play&&fv.play().catch(()=>{});
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;

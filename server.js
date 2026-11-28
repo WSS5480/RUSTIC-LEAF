@@ -10,8 +10,11 @@ async function init(){if(!pool)return;
  await pool.query(`create table if not exists content(k text primary key,v jsonb not null,updated_at timestamptz default now());
  create table if not exists bookings(id serial primary key,created_at timestamptz default now(),name text,phone text,date date,time text,services jsonb,pros jsonb,party text,notes text,member boolean,total int,minutes int,status text default 'requested');
  create table if not exists inquiries(id serial primary key,created_at timestamptz default now(),kind text,name text,contact text,message text,handled boolean default false);`);
- for(const k of Object.keys(DEF))await pool.query("insert into content(k,v) values($1,$2) on conflict(k) do nothing",[k,JSON.stringify(DEF[k])]);}
-async function getContent(){if(!pool)return mem.content;const r=await pool.query("select k,v from content");const o={...DEF};for(const x of r.rows)o[x.k]=x.v;return o}
+ // content version: when defaults.json carries a newer version, reseed every key from it (admin edits after that are kept)
+ const cur=(await pool.query("select v from content where k='version'")).rows[0]?.v||0;
+ if((+DEF.version||0)>(+cur||0)){for(const k of Object.keys(DEF))await pool.query("insert into content(k,v,updated_at) values($1,$2,now()) on conflict(k) do update set v=$2,updated_at=now()",[k,JSON.stringify(DEF[k])]);console.log("content reseeded to version",DEF.version)}
+ else for(const k of Object.keys(DEF))await pool.query("insert into content(k,v) values($1,$2) on conflict(k) do nothing",[k,JSON.stringify(DEF[k])]);}
+async function getContent(){if(!pool)return mem.content;const r=await pool.query("select k,v from content");const o={...DEF};for(const x of r.rows)if(x.k in DEF)o[x.k]=x.v;return o}
 const sign=t=>crypto.createHmac("sha256",SECRET).update(String(t)).digest("hex");
 const tok=()=>{const exp=Date.now()+12*3600e3;return exp+"."+sign(exp)};
 const authed=req=>{const t=(req.headers.authorization||"").replace(/^Bearer /,"");const[exp,s]=t.split(".");return exp&&s&&+exp>Date.now()&&crypto.timingSafeEqual(Buffer.from(s),Buffer.from(sign(exp)))};
@@ -76,7 +79,7 @@ const server=http.createServer(async(req,res)=>{
    mt=p.match(/^\/api\/admin\/inquiries\/(\d+)$/);
    if(mt&&m==="PATCH"){const b=await body(req);if(pool)await pool.query("update inquiries set handled=$1 where id=$2",[!!b.handled,+mt[1]]);else{const x=mem.inquiries.find(x=>x.id===+mt[1]);if(x)x.handled=!!b.handled}return send(res,200,{ok:true},req)}
    mt=p.match(/^\/api\/admin\/content\/(\w+)$/);
-   if(mt&&m==="PUT"){const k=mt[1];if(!(k in DEF))return send(res,400,{error:"key"},req);const b=await body(req);
+   if(mt&&m==="PUT"){const k=mt[1];if(!(k in DEF)||k==="version")return send(res,400,{error:"key"},req);const b=await body(req);
     if(pool)await pool.query("insert into content(k,v,updated_at) values($1,$2,now()) on conflict(k) do update set v=$2,updated_at=now()",[k,JSON.stringify(b.value)]);else mem.content[k]=b.value;
     return send(res,200,{ok:true},req)}
   }
