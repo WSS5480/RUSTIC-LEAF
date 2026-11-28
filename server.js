@@ -22,8 +22,8 @@ function send(res,code,obj,req){const o=req&&req.headers.origin;const h={"Conten
 const body=req=>new Promise((ok,no)=>{let d="";req.on("data",c=>{d+=c;if(d.length>2e5){no(new Error("too big"));req.destroy()}});req.on("end",()=>{try{ok(d?JSON.parse(d):{})}catch(e){no(e)}})});
 const STATIC={"/":"index.html","/index.html":"index.html","/admin":"admin.html","/admin.html":"admin.html","/hero.jpg":"hero.jpg","/defaults.json":"defaults.json","/config.js":"config.js"};
 const TYPES={html:"text/html; charset=utf-8",jpg:"image/jpeg",json:"application/json",js:"text/javascript"};
-// Fireplace footage: Mixkit clip #2707 (Mixkit Stock Video Free License), fetched once and served from here with Range support.
-const FIRE_SRC=process.env.FIRE_VIDEO_URL||"https://assets.mixkit.co/videos/2707/2707-720.mp4";let fireBuf=null,fireLoading=null;
+// Fireplace footage: Pexels video #35042279 "Warm and cozy fireplace with dancing flames" (Pexels license: free commercial use), fetched once and served from here with Range support.
+const FIRE_SRC=process.env.FIRE_VIDEO_URL||"https://videos.pexels.com/video-files/35042279/14844510_1280_720_30fps.mp4";let fireBuf=null,fireLoading=null;
 async function fire(){if(fireBuf)return fireBuf;if(!fireLoading)fireLoading=fetch(FIRE_SRC).then(r=>{if(!r.ok)throw new Error("fire "+r.status);return r.arrayBuffer()}).then(b=>fireBuf=Buffer.from(b)).finally(()=>fireLoading=null);return fireLoading}
 fire().catch(e=>console.error("fire prefetch",e.message));
 async function serveFire(req,res){let b;try{b=await fire()}catch(e){res.writeHead(502);return res.end()}

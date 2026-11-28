@@ -18,7 +18,7 @@ Website for **Rustic Leaf Gentlemen's Spa & Cigar Lounge**, 2100 E. Griffin Pkwy
 - Front: `index.html` + `admin.html` (static site rustic-leaf.onrender.com). `config.js` points them at the API.
 - API: `server.js` (Node, only dep `pg`) on Render web service rustic-leaf-api — bookings, inquiries, editable content (defaults.json seeds it), PIN admin. Env: DATABASE_URL, ADMIN_PIN (0000 for now), SESSION_SECRET, ALLOWED_ORIGINS.
 - Render static site, publish path `./`, no build. Auto-deploys on push to `main`.
-- Hero: their lounge photo with a WebGL shader fire (canvases #fire back, #flame shader, #logs front) drawn into the fireplace opening
+- Hero: corrected lounge photo (hero.jpg) + black-marble/gold SVG surround (#mantel, 2016x1512 coords) + real fire video (#firevid, Pexels #35042279) served by the API at /fire.mp4 with Pexels as backup source. No drawn/shader fire anymore — removed entirely.
   (opening at left 37.9% / top 35.85% / 25% x 22.15% of the corrected photo; #mantel SVG uses 2016x1512 coords).
 
 ## Brand (from their Facebook graphics)
@@ -28,6 +28,7 @@ Tagline: "A refined take on the gentlemen's spa & cigar lounge." / "Becoming you
 Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 
 ## Decisions (date — decision — reason)
+- 2026-11-27 — One fire only: real video, no code-drawn fallback — Steve saw the old fire flash before the video; don't layer new code over old code.
 - 2026-11-27 — Real fireplace video instead of generated flames — Steve: code-drawn logs and fire don't look real.
 - 2026-11-27 — Brand look follows the Facebook renderings, not the room photo — Steve said FB renderings are the basis.
 - 2026-11-27 — Live fire in the hero fireplace — Steve asked for a real fireplace burning.
@@ -44,6 +45,7 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Removed all drawn/WebGL fire code (it flashed before the video). Fire is now only real footage: Pexels #35042279 (dark firebox, logs laid across, tall even flames) chosen as the fancier fire; ember glow shows for the half-second before it plays.
 - 2026-11-27 — Fancy fireplace: Nero Marquina black-marble surround with gold fluted pilasters, corbels, keystone and RL cartouche (SVG #mantel in photo coordinates). Hero photo perspective-corrected (chimney squared), denoised, CLAHE local contrast, sharpened, upscaled to 3024px; lighter overlay so the sign reads.
 - 2026-11-27 — Fire now real footage: Mixkit clip #2707 (Mixkit Stock Video Free License, commercial use OK) cropped into the hearth (#firevid). API caches it and serves /fire.mp4 (Range support); falls back to assets.mixkit.co, then to the shader fire.
 - 2026-11-27 — Admin back office (dashboard tiles drill down, bookings with status actions, inquiries/email list, editors for menu, packages, staff, membership, events, hours, booking times, sample-notes toggle). Site loads content from the API; bookings, private-room inquiries and email sign-ups save to Postgres.

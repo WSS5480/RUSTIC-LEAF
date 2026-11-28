@@ -38,11 +38,12 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;font-weight:6
 .stage{position:absolute;left:50%;top:50%;width:max(100%,calc(min(94vh,900px)*1.3333));aspect-ratio:2016/1512;transform:translate(-50%,-50%)}
 .stage{top:0;transform:translate(-50%,-17%)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.78) contrast(1.18) saturate(1.06)}
-#fire,#flame,#logs,#firevid{position:absolute;left:37.9%;top:35.85%;width:25%;height:22.15%;display:block}
+#firevid{position:absolute;left:37.9%;top:35.85%;width:25%;height:22.15%;display:block}
 #mantel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#firevid{overflow:hidden;opacity:0;transition:opacity 1.2s;background:#000;box-shadow:inset 0 14px 18px -6px #000}
-#firevid.on{opacity:1}#firevid video{position:absolute;width:171%;height:159%;left:-15.4%;top:-47.7%;object-fit:fill;filter:saturate(1.08) contrast(1.05)}
-#firevid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 16px rgba(0,0,0,.85),inset 10px 0 14px rgba(0,0,0,.6),inset -10px 0 14px rgba(0,0,0,.6)}#flame{mix-blend-mode:screen}
+#firevid{overflow:hidden;background:radial-gradient(ellipse 60% 35% at 50% 92%,#5a1d06,#1a0703 55%,#050201)}
+#firevid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .5s;filter:contrast(1.06) saturate(1.05)}
+#firevid.on video{opacity:1}
+#firevid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 16px rgba(0,0,0,.85),inset 10px 0 14px rgba(0,0,0,.6),inset -10px 0 14px rgba(0,0,0,.6)}
 .glow{position:absolute;left:20%;top:18%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,140,50,.32),rgba(255,110,30,.12) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 13%,transparent 50%,rgba(8,7,6,.94) 84%,var(--bg))}
 .hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(14px,3vh,36px);text-align:center;padding:0 18px}
@@ -205,7 +206,7 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
 </g>
  <rect id="flick" x="600" y="440" width="820" height="480" fill="url(#firelight)" style="mix-blend-mode:screen"/>
 </svg>
-    <canvas id="fire"></canvas><canvas id="flame"></canvas><canvas id="logs"></canvas><div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="https://rustic-leaf-api.onrender.com/fire.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/35042279/14844510_1280_720_30fps.mp4" type="video/mp4"></video></div>
   </div>
   <div class="copy">
     <div class="soon">VETERAN-OWNED · MISSION, TEXAS</div>
@@ -427,87 +428,13 @@ const nav=$("#nav");const onS=()=>nav.classList.toggle("solid",scrollY>40);addEv
 (async()=>{for(const url of [API+"/api/content","defaults.json"]){try{const r=await fetch(url);if(r.ok){C=await r.json();break}}catch(e){}}
  if(!C)C={services:[],packages:[],pros:{},tiers:[],events:[],hours:[],booking:{open:11,close:19,step:30}};render()})();
 
-/* ---- fireplace: 2D firebox (brick, logs, coals, embers) + WebGL flame shader ---- */
-const cv=$("#fire"),ctx0=cv.getContext("2d"),lc=$("#logs"),ctx1=lc.getContext("2d"),fl=$("#flame");let ctx=ctx0,glow=$("#glow");
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),embers=[],gl=null,prog=null,uR,uT;
-const fit=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=lc.width=W*dpr;cv.height=lc.height=H*dpr;ctx0.setTransform(dpr,0,0,dpr,0,0);ctx1.setTransform(dpr,0,0,dpr,0,0);fl.width=W*dpr;fl.height=H*dpr;if(gl)gl.viewport(0,0,fl.width,fl.height)};
-const fro=new ResizeObserver(fit);fro.observe(cv);
-try{
- gl=fl.getContext("webgl",{premultipliedAlpha:true,alpha:true});
- const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
- const fs=`precision highp float;uniform vec2 r;uniform float t;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
- float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
- void main(){
-  vec2 uv=gl_FragCoord.xy/r;float asp=r.x/r.y;
-  vec2 q=vec2(uv.x*asp,uv.y);
-  float y=uv.y-.13;
-  vec2 w=vec2(fbm(q*2.5+vec2(0.,-t*.9)),fbm(q*2.5+vec2(4.1,-t*1.1)));
-  float big=fbm(vec2(q.x*2.2,q.y*1.4-t*1.25)+w*.9);
-  float fine=fbm(vec2(q.x*6.,q.y*4.5-t*2.6)+w*1.6);
-  float bed=smoothstep(.1,.28,uv.x)*smoothstep(.9,.72,uv.x);
-  float hn=fbm(vec2(uv.x*6.,t*.55));
-  float height=.5+.5*hn+.1*bed;
-  float shape=bed*clamp(1.-max(y,0.)/height,0.,1.);
-  shape=pow(shape,.8)*smoothstep(-.07,.03,y);
-  float f=shape*1.7-(big*.9+fine*.7)+.16;
-  f=clamp(f*2.,0.,1.);
-  float c=f;
-  vec3 col=vec3(1.15*pow(c,.8),.55*c*c+.35*pow(c,5.),.12*pow(c,4.)+.4*pow(c,9.));
-  col*=.75+.35*fine;
-  float a=clamp(c*1.25,0.,1.);
-  gl_FragColor=vec4(col*a,a);
- }`;
- const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
- prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
- const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
- const loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- uR=gl.getUniformLocation(prog,"r");uT=gl.getUniformLocation(prog,"t");
-}catch(e){gl=null}
-fit();
-const LOGS=[[.40,.84,.50,.10,-.07],[.60,.85,.48,.095,.09],[.50,.79,.40,.085,.02]];
-function firebox(t,f){
- ctx=ctx0;
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#030201");g.addColorStop(.55,"#0d0603");g.addColorStop(1,"#1c0b04");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- const bh=H/10,bw=W/9;
- for(let r=0;r<10;r++)for(let c=-1;c<10;c++){const x=c*bw+(r%2?bw/2:0),y=r*bh,lit=Math.max(0,(y/H)-.35)*f*.8;
-  const v=(Math.sin(r*12.9+c*78.2)*43758)%1*14;ctx.fillStyle=`rgba(${42+v+lit*140|0},${20+v/2+lit*50|0},${12+lit*12|0},.38)`;ctx.fillRect(x+1.5,y+1.5,bw-3,bh-3)}
- const rg=ctx.createRadialGradient(W/2,H*.86,0,W/2,H*.86,W*.6);rg.addColorStop(0,`rgba(255,120,40,${.5*f})`);rg.addColorStop(.5,`rgba(160,50,10,${.18*f})`);rg.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
- ctx=ctx1;ctx.clearRect(0,0,W,H);
- // coal bed
- for(let i=0;i<46;i++){const x=W*(.14+((i*37)%72)/100),y=H*(.885+((i*13)%5)/100),pulse=.55+.45*Math.sin(t/300+i*1.7);
-  ctx.fillStyle=`rgba(255,${70+pulse*90|0},${10+pulse*20|0},${.35+.5*pulse*f})`;ctx.beginPath();ctx.arc(x,y,H*.012+(i%3),0,7);ctx.fill()}
- // logs with glowing cracks
- for(const [cx,cy,lw,lh,a] of LOGS){ctx.save();ctx.translate(W*cx,H*cy);ctx.rotate(a);const w=W*lw,h=H*lh;
-  const lg=ctx.createLinearGradient(0,-h/2,0,h/2);lg.addColorStop(0,"#4a2a15");lg.addColorStop(.3,"#24130a");lg.addColorStop(1,"#050201");
-  ctx.fillStyle=lg;ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,h/2);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(-w/2+h*.3,-h*.35+k*h*.13);ctx.lineTo(w/2-h*.4,-h*.33+k*h*.13+(k%2?1:-1));ctx.stroke()}
-  ctx.strokeStyle=`rgba(255,${110+Math.random()*60|0},30,${.55*f})`;ctx.lineWidth=1.2;
-  ctx.beginPath();ctx.moveTo(-w/2+h*.4,h*.32);ctx.bezierCurveTo(-w*.1,h*.42,w*.15,h*.25,w/2-h*.4,h*.34);ctx.stroke();
-  ctx.fillStyle="#2a1508";ctx.beginPath();ctx.ellipse(w/2-h*.2,0,h*.25,h*.48,0,0,7);ctx.fill();
-  ctx.fillStyle=`rgba(255,120,40,${.35*f})`;ctx.beginPath();ctx.ellipse(w/2-h*.2,0,h*.14,h*.3,0,0,7);ctx.fill();ctx.restore()}
- ctx.fillStyle="#050302";ctx.fillRect(W*.12,H*.93,W*.76,H*.07);
- // embers
- if(Math.random()<.35)embers.push({x:W*(.3+Math.random()*.4),y:H*.75,vx:(Math.random()-.5)*.6,vy:-(.6+Math.random()*1.4)*H/220,life:0,max:50+Math.random()*80});
- embers=embers.filter(e=>e.life<e.max&&e.y>0);
- for(const e of embers){e.life++;e.x+=e.vx+Math.sin(e.life/7)*.35;e.y+=e.vy;ctx.fillStyle=`rgba(255,${150+Math.random()*90|0},70,${1-e.life/e.max})`;ctx.fillRect(e.x,e.y,1.5,1.5)}
-}
-function frame(t){
- if(typeof live!=="undefined"&&live)return;
- const f=.82+.1*Math.sin(t/170)+.06*Math.sin(t/53)+Math.random()*.05;
- firebox(t,f);
- if(gl){gl.uniform2f(uR,fl.width,fl.height);gl.uniform1f(uT,t/1000);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- // soot shadow at top of opening
- glow.style.opacity=(.55+f*.45).toFixed(2);
- if(!still)requestAnimationFrame(frame)}
-/* real footage first; the shader fire above only shows if the video can't play */
-const fv=$("#fv"),fw=$("#firevid");let live=false;
-for(const src of [API+"/fire.mp4","https://assets.mixkit.co/videos/2707/2707-720.mp4"]){const so=document.createElement("source");so.src=src;so.type="video/mp4";fv.appendChild(so)}
-fv.addEventListener("playing",()=>{live=true;fw.classList.add("on")});
+/* ---- fireplace: real fire footage (Pexels #35042279), served by the API; warm light on the marble follows it ---- */
+const fv=$("#fv"),fw=$("#firevid"),glow=$("#glow"),flick=document.getElementById("flick");
+fv.addEventListener("playing",()=>fw.classList.add("on"),{once:true});
 fv.play&&fv.play().catch(()=>{});
-const flick=document.getElementById('flick');const glowLoop=t=>{const v=.65+.25*Math.sin(t/180)+.1*Math.random();if(live)glow.style.opacity=v.toFixed(2);if(flick)flick.style.opacity=(.55+.45*v).toFixed(2);requestAnimationFrame(glowLoop)};
-requestAnimationFrame(frame);requestAnimationFrame(glowLoop);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const glowLoop=t=>{const v=.68+.22*Math.sin(t/180)+.1*Math.random();glow.style.opacity=v.toFixed(2);if(flick)flick.style.opacity=(.55+.45*v).toFixed(2);if(!still)requestAnimationFrame(glowLoop)};
+requestAnimationFrame(glowLoop);
 }
 </script>
 </body>
