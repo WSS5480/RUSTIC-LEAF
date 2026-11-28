@@ -17,7 +17,7 @@ Website for **Rustic Leaf Gentlemen's Spa & Cigar Lounge**, 2100 E. Griffin Pkwy
 ## How it's built / shipped
 - Static site: `index.html` (all CSS/JS inline) + `hero.jpg` (their lounge photo).
 - Render static site, publish path `./`, no build. Auto-deploys on push to `main`.
-- Hero: their lounge photo with a canvas fire drawn into the fireplace opening
+- Hero: their lounge photo with a WebGL shader fire (canvases #fire back, #flame shader, #logs front) drawn into the fireplace opening
   (`#fire` positioned at left 37.7% / top 36.2% / 24.8% x 21.1% of the 2016x1512 photo).
 
 ## Brand (from their Facebook graphics)
@@ -41,4 +41,5 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Fire rebuilt as a WebGL noise-shader flame (logs + coals drawn in front, firebox brick behind) for realism.
 - 2026-11-27 — First build: hero with fireplace, lounge, spa menu (guest/member), packages, booking, membership, events, private room, visit/hours.
