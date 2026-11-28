@@ -28,6 +28,7 @@ Tagline: "A refined take on the gentlemen's spa & cigar lounge." / "Becoming you
 Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 
 ## Decisions (date — decision — reason)
+- 2026-11-27 — Real fireplace video instead of generated flames — Steve: code-drawn logs and fire don't look real.
 - 2026-11-27 — Brand look follows the Facebook renderings, not the room photo — Steve said FB renderings are the basis.
 - 2026-11-27 — Live fire in the hero fireplace — Steve asked for a real fireplace burning.
 - 2026-11-27 — Hours: Barber & Spa 11–7; Lounge Mon–Thu 11 AM–12 AM, Sat–Sun 11 AM–2 AM (Friday not listed; shown with weekend) — from their Facebook.
@@ -43,6 +44,7 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Fire now real footage: Mixkit clip #2707 (Mixkit Stock Video Free License, commercial use OK) cropped into the hearth (#firevid). API caches it and serves /fire.mp4 (Range support); falls back to assets.mixkit.co, then to the shader fire.
 - 2026-11-27 — Admin back office (dashboard tiles drill down, bookings with status actions, inquiries/email list, editors for menu, packages, staff, membership, events, hours, booking times, sample-notes toggle). Site loads content from the API; bookings, private-room inquiries and email sign-ups save to Postgres.
 - 2026-11-27 — Fire rebuilt as a WebGL noise-shader flame (logs + coals drawn in front, firebox brick behind) for realism.
 - 2026-11-27 — First build: hero with fireplace, lounge, spa menu (guest/member), packages, booking, membership, events, private room, visit/hours.

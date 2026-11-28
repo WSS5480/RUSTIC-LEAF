@@ -22,9 +22,19 @@ function send(res,code,obj,req){const o=req&&req.headers.origin;const h={"Conten
 const body=req=>new Promise((ok,no)=>{let d="";req.on("data",c=>{d+=c;if(d.length>2e5){no(new Error("too big"));req.destroy()}});req.on("end",()=>{try{ok(d?JSON.parse(d):{})}catch(e){no(e)}})});
 const STATIC={"/":"index.html","/index.html":"index.html","/admin":"admin.html","/admin.html":"admin.html","/hero.jpg":"hero.jpg","/defaults.json":"defaults.json","/config.js":"config.js"};
 const TYPES={html:"text/html; charset=utf-8",jpg:"image/jpeg",json:"application/json",js:"text/javascript"};
+// Fireplace footage: Mixkit clip #2707 (Mixkit Stock Video Free License), fetched once and served from here with Range support.
+const FIRE_SRC=process.env.FIRE_VIDEO_URL||"https://assets.mixkit.co/videos/2707/2707-720.mp4";let fireBuf=null,fireLoading=null;
+async function fire(){if(fireBuf)return fireBuf;if(!fireLoading)fireLoading=fetch(FIRE_SRC).then(r=>{if(!r.ok)throw new Error("fire "+r.status);return r.arrayBuffer()}).then(b=>fireBuf=Buffer.from(b)).finally(()=>fireLoading=null);return fireLoading}
+fire().catch(e=>console.error("fire prefetch",e.message));
+async function serveFire(req,res){let b;try{b=await fire()}catch(e){res.writeHead(502);return res.end()}
+ const h={"Content-Type":"video/mp4","Accept-Ranges":"bytes","Cache-Control":"public, max-age=604800","Access-Control-Allow-Origin":"*"};const r=/bytes=(\d*)-(\d*)/.exec(req.headers.range||"");
+ if(r){const start=r[1]?+r[1]:0,end=r[2]?Math.min(+r[2],b.length-1):b.length-1;if(start>=b.length){res.writeHead(416,{"Content-Range":`bytes */${b.length}`});return res.end()}
+  res.writeHead(206,{...h,"Content-Range":`bytes ${start}-${end}/${b.length}`,"Content-Length":end-start+1});return res.end(b.subarray(start,end+1))}
+ res.writeHead(200,{...h,"Content-Length":b.length});res.end(b)}
 const server=http.createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,"http://x"),p=u.pathname,m=req.method;
+  if(p==="/fire.mp4"&&(m==="GET"||m==="HEAD"))return serveFire(req,res);
   if(m==="OPTIONS")return send(res,204,undefined,req);
   if(m==="GET"&&STATIC[p]){const f=path.join(__dirname,STATIC[p]);res.writeHead(200,{"Content-Type":TYPES[f.split(".").pop()]});return fs.createReadStream(f).pipe(res)}
   if(p==="/health")return send(res,200,{ok:true,db:!!pool},req);

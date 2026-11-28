@@ -38,7 +38,10 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;font-weight:6
 .stage{position:absolute;left:50%;top:50%;width:max(100%,calc(min(94vh,900px)*1.3333));aspect-ratio:2016/1512;transform:translate(-50%,-50%)}
 .stage{top:0;transform:translate(-50%,-17%)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.62) saturate(.9) contrast(1.05)}
-#fire,#flame,#logs{position:absolute;left:37.7%;top:36.2%;width:24.8%;height:21.1%;display:block}#flame{mix-blend-mode:screen}
+#fire,#flame,#logs,#firevid{position:absolute;left:37.7%;top:36.2%;width:24.8%;height:21.1%;display:block}
+#firevid{overflow:hidden;opacity:0;transition:opacity 1.2s;background:#000;box-shadow:inset 0 14px 18px -6px #000}
+#firevid.on{opacity:1}#firevid video{position:absolute;width:171%;height:159%;left:-15.4%;top:-47.7%;object-fit:fill;filter:saturate(1.08) contrast(1.05)}
+#firevid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 16px rgba(0,0,0,.85),inset 10px 0 14px rgba(0,0,0,.6),inset -10px 0 14px rgba(0,0,0,.6)}#flame{mix-blend-mode:screen}
 .glow{position:absolute;left:20%;top:18%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,140,50,.32),rgba(255,110,30,.12) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 22%,rgba(0,0,0,.1) 45%,rgba(8,7,6,.94) 82%,var(--bg))}
 .hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(14px,3vh,36px);text-align:center;padding:0 18px}
@@ -132,7 +135,7 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
   <div class="stage" aria-hidden="true">
     <img src="hero.jpg" alt="">
     <div class="glow" id="glow"></div>
-    <canvas id="fire"></canvas><canvas id="flame"></canvas><canvas id="logs"></canvas>
+    <canvas id="fire"></canvas><canvas id="flame"></canvas><canvas id="logs"></canvas><div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>
   </div>
   <div class="copy">
     <div class="soon">VETERAN-OWNED · MISSION, TEXAS</div>
@@ -421,13 +424,20 @@ function firebox(t,f){
  for(const e of embers){e.life++;e.x+=e.vx+Math.sin(e.life/7)*.35;e.y+=e.vy;ctx.fillStyle=`rgba(255,${150+Math.random()*90|0},70,${1-e.life/e.max})`;ctx.fillRect(e.x,e.y,1.5,1.5)}
 }
 function frame(t){
+ if(typeof live!=="undefined"&&live)return;
  const f=.82+.1*Math.sin(t/170)+.06*Math.sin(t/53)+Math.random()*.05;
  firebox(t,f);
  if(gl){gl.uniform2f(uR,fl.width,fl.height);gl.uniform1f(uT,t/1000);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  // soot shadow at top of opening
  glow.style.opacity=(.55+f*.45).toFixed(2);
  if(!still)requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+/* real footage first; the shader fire above only shows if the video can't play */
+const fv=$("#fv"),fw=$("#firevid");let live=false;
+for(const src of [API+"/fire.mp4","https://assets.mixkit.co/videos/2707/2707-720.mp4"]){const so=document.createElement("source");so.src=src;so.type="video/mp4";fv.appendChild(so)}
+fv.addEventListener("playing",()=>{live=true;fw.classList.add("on")});
+fv.play&&fv.play().catch(()=>{});
+const glowLoop=t=>{if(live){glow.style.opacity=(.65+.25*Math.sin(t/180)+.1*Math.random()).toFixed(2)}requestAnimationFrame(glowLoop)};
+requestAnimationFrame(frame);requestAnimationFrame(glowLoop);
 }
 </script>
 </body>
