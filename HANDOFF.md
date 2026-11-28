@@ -15,7 +15,8 @@ Website for **Rustic Leaf Gentlemen's Spa & Cigar Lounge**, 2100 E. Griffin Pkwy
 - Update this file in the same commit as every change.
 
 ## How it's built / shipped
-- Static site: `index.html` (all CSS/JS inline) + `hero.jpg` (their lounge photo).
+- Front: `index.html` + `admin.html` (static site rustic-leaf.onrender.com). `config.js` points them at the API.
+- API: `server.js` (Node, only dep `pg`) on Render web service rustic-leaf-api — bookings, inquiries, editable content (defaults.json seeds it), PIN admin. Env: DATABASE_URL, ADMIN_PIN (0000 for now), SESSION_SECRET, ALLOWED_ORIGINS.
 - Render static site, publish path `./`, no build. Auto-deploys on push to `main`.
 - Hero: their lounge photo with a WebGL shader fire (canvases #fire back, #flame shader, #logs front) drawn into the fireplace opening
   (`#fire` positioned at left 37.7% / top 36.2% / 24.8% x 21.1% of the 2016x1512 photo).
@@ -30,16 +31,18 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 - 2026-11-27 — Brand look follows the Facebook renderings, not the room photo — Steve said FB renderings are the basis.
 - 2026-11-27 — Live fire in the hero fireplace — Steve asked for a real fireplace burning.
 - 2026-11-27 — Hours: Barber & Spa 11–7; Lounge Mon–Thu 11 AM–12 AM, Sat–Sun 11 AM–2 AM (Friday not listed; shown with weekend) — from their Facebook.
-- 2026-11-27 — Static site on Render first; booking is front-end only for now.
+- 2026-11-27 — Static site on Render first.
+- 2026-11-27 — Steve asked for Admin: PIN login (0000 for now, env ADMIN_PIN), real bookings + inquiries in Postgres, all menu/packages/staff/membership/events/hours editable from Admin. Front stays on the static site (keeps rustic-leaf.onrender.com); API is a separate web service.
 
 ## Open items
 1. Real spa menu, member prices, membership tiers, events (current ones are labeled samples).
 2. Their Facebook images (leather barber chair, whiskey glass, cigars on wood) to replace drawn stand-ins.
 3. Confirm Friday lounge hours, phone, email, Instagram.
-4. Live booking backend (Render web service + Postgres + text confirmations + staff/admin view with PIN).
+4. Text (SMS) confirmations to guests and new-booking alerts to staff (needs Twilio or similar). Change ADMIN_PIN from 0000.
 5. Custom domain.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Admin back office (dashboard tiles drill down, bookings with status actions, inquiries/email list, editors for menu, packages, staff, membership, events, hours, booking times, sample-notes toggle). Site loads content from the API; bookings, private-room inquiries and email sign-ups save to Postgres.
 - 2026-11-27 — Fire rebuilt as a WebGL noise-shader flame (logs + coals drawn in front, firebox brick behind) for realism.
 - 2026-11-27 — First build: hero with fireplace, lounge, spa menu (guest/member), packages, booking, membership, events, private room, visit/hours.

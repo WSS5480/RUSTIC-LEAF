@@ -1,0 +1,35 @@
+{
+ "services":[
+  {"id":"cut","c":"Barber","n":"The Classic Cut","d":"Consultation, precision cut, hot towel, neck shave, style","g":40,"m":32,"t":45,"k":"barber"},
+  {"id":"shave","c":"Barber","n":"Hot-Towel Straight-Razor Shave","d":"Pre-shave oil, eucalyptus steamed towels, two passes, cold towel, balm","g":45,"m":36,"t":45,"k":"barber"},
+  {"id":"combo","c":"Barber","n":"Cut & Shave","d":"The full chair, start to finish","g":75,"m":60,"t":75,"k":"barber"},
+  {"id":"beard","c":"Barber","n":"Beard Sculpt","d":"Shape, razor line-up, hot towel, beard oil","g":30,"m":24,"t":30,"k":"barber"},
+  {"id":"head","c":"Barber","n":"Head Shave","d":"Straight razor, hot towels, scalp massage","g":40,"m":32,"t":40,"k":"barber"},
+  {"id":"mani","c":"Hands & Feet","n":"Gentleman's Manicure","d":"Soak, shape, cuticle care, buff, hand and arm massage","g":35,"m":28,"t":30,"k":"nails"},
+  {"id":"pedi","c":"Hands & Feet","n":"Gentleman's Pedicure","d":"Soak, callus work, nails, scrub, foot and calf massage","g":50,"m":40,"t":50,"k":"nails"},
+  {"id":"mp","c":"Hands & Feet","n":"Manicure & Pedicure","d":"Both, back to back in the club chair","g":80,"m":64,"t":80,"k":"nails"},
+  {"id":"shine","c":"Shoe Shine","n":"Shoe Shine","d":"Clean, condition, polish, buff — while you wait","g":12,"m":8,"t":15,"k":"shine"},
+  {"id":"boot","c":"Shoe Shine","n":"Boot Shine","d":"Western and work boots, full treatment","g":18,"m":12,"t":20,"k":"shine"},
+  {"id":"exotic","c":"Shoe Shine","n":"Exotic Leather Care","d":"Ostrich, gator, snake — cleaned and conditioned","g":30,"m":24,"t":30,"k":"shine"}
+ ],
+ "packages":[
+  {"n":"The Executive","p":110,"d":"Cut & shave, manicure, and a shoe shine. One pour on the house.","ids":["combo","mani","shine"]},
+  {"n":"The Rustic Leaf","p":185,"d":"Cut & shave, manicure and pedicure, boot shine, and a cigar from the house selection.","ids":["combo","mp","boot"]},
+  {"n":"The Groom","p":150,"d":"The wedding-week ritual: cut, shave, manicure, shine. Ask about groups.","ids":["combo","mani","shine"]}
+ ],
+ "pros":{"barber":["Any barber","Barber 1","Barber 2","Barber 3"],"nails":["Any nail tech","Nail tech 1","Nail tech 2"],"shine":["Shine stand"]},
+ "tiers":[
+  {"n":"Lounge","p":75,"f":["Private humidor locker","10% off cigars and the bar","Member spa pricing","Member-only evenings"]},
+  {"n":"Gentleman","p":135,"b":1,"f":["Everything in Lounge","One cut or shave every month","Unlimited shoe shines","Priority booking"]},
+  {"n":"Founders","p":275,"f":["Everything in Gentleman","Monthly manicure & pedicure","Two guest passes a month","Private room credit"]}
+ ],
+ "events":[
+  {"w":"THURSDAYS · 7 PM","t":"Pour & Pair","d":"A bourbon matched to a cigar, walked through by the bar."},
+  {"w":"GAME DAYS","t":"Kickoff in the Lounge","d":"Every game on the screens and buckets on ice."},
+  {"w":"MONTHLY","t":"Cigar Maker Night","d":"A brand rep in house and event-only pricing on boxes."},
+  {"w":"SATURDAYS","t":"Fireside Sessions","d":"Live acoustic music by the hearth."}
+ ],
+ "hours":[["Barber & Spa Services","11 AM – 7 PM"],["Lounge · Monday – Thursday","11 AM – 12 AM"],["Lounge · Friday – Sunday","11 AM – 2 AM"]],
+ "booking":{"open":11,"close":19,"step":30,"closedDays":[]},
+ "samples":true
+}

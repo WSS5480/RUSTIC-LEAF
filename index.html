@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rustic Leaf | Gentlemen's Spa & Cigar Lounge</title>
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -102,7 +103,9 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
 .ev{background:var(--panel);border-top:2px solid var(--gold);padding:22px}.ev .w{color:var(--gold2);font-size:13.5px;font-weight:700;letter-spacing:.05em}
 .ev h3{font-size:17px;margin:6px 0}.ev p{margin:0;color:var(--mute);font-size:15px}
-.private{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:24px;background:var(--wood)}
+.private{margin-top:22px;border:1px solid var(--line);padding:24px;background:var(--wood)}
+.prf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;margin-top:16px}.vh{position:absolute;left:-9999px}
+@media(max-width:800px){.prf{grid-template-columns:minmax(0,1fr)}}
 /* visit */
 .visit{background:var(--wood);border-top:1px solid var(--line)}
 .hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:10px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right;white-space:nowrap}
@@ -225,7 +228,7 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
           <p class="empty" id="dur" style="font-size:14px">About 0 min</p>
           <label class="mem-tog"><input type="checkbox" id="mem"> I'm a member</label>
           <button class="btn" type="button" id="go" style="width:100%;margin-top:14px">Request Appointment</button>
-          <p class="sample" style="margin:12px 0 0">Preview — requests stay on this page until booking is connected.</p>
+          
         </div>
         <div class="done" id="done">
           <h3>You're on the book.</h3>
@@ -251,8 +254,9 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
     <div class="events" id="evList"></div>
     <div class="private">
       <div><h3 style="margin:0 0 4px">Book the Private Room</h3><span style="color:var(--mute)">Bachelor parties, closings, client dinners, groom's parties. Cigars, bar and grooming packages for your group.</span></div>
-      <a class="btn" href="#visit">Inquire</a>
-    </div>
+      </div>
+    <form class="prf" id="prForm" onsubmit="return false"><label for="prName" class="vh">Name</label><input id="prName" placeholder="Your name" autocomplete="name"><label for="prContact" class="vh">Phone or email</label><input id="prContact" placeholder="Phone or email"><label for="prMsg" class="vh">Details</label><input id="prMsg" placeholder="Date, group size, occasion"><button class="btn" type="button" id="prSend">Inquire</button></form>
+    <p id="prOut" style="color:var(--gold2);min-height:1.5em;margin:8px 0 0"></p>
   </div>
 </section>
 
@@ -268,93 +272,87 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
     </div>
     <div>
       <table class="hours"><tbody id="hrs"></tbody></table>
-      <p class="sample">Hours from Rustic Leaf's Facebook page. Friday lounge hours to confirm.</p>
+      <p class="sample sample-tag">Hours from Rustic Leaf's Facebook page. Friday lounge hours to confirm.</p>
     </div>
   </div>
 </section>
 
-<footer>© Rustic Leaf · Gentlemen's Spa &amp; Cigar Lounge · Mission, Texas<br>You must be 21 or older to purchase tobacco or alcohol. Please enjoy responsibly.</footer>
+<footer><a href="admin.html" style="float:right;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:4px 12px">Admin</a>© Rustic Leaf · Gentlemen's Spa &amp; Cigar Lounge · Mission, Texas<br>You must be 21 or older to purchase tobacco or alcohol. Please enjoy responsibly.</footer>
 
 <script>
 {
-const SVC=[
- {id:"cut",c:"Barber",n:"The Classic Cut",d:"Consultation, precision cut, hot towel, neck shave, style",g:40,m:32,t:45,k:"barber"},
- {id:"shave",c:"Barber",n:"Hot-Towel Straight-Razor Shave",d:"Pre-shave oil, eucalyptus steamed towels, two passes, cold towel, balm",g:45,m:36,t:45,k:"barber"},
- {id:"combo",c:"Barber",n:"Cut & Shave",d:"The full chair, start to finish",g:75,m:60,t:75,k:"barber"},
- {id:"beard",c:"Barber",n:"Beard Sculpt",d:"Shape, razor line-up, hot towel, beard oil",g:30,m:24,t:30,k:"barber"},
- {id:"head",c:"Barber",n:"Head Shave",d:"Straight razor, hot towels, scalp massage",g:40,m:32,t:40,k:"barber"},
- {id:"mani",c:"Hands & Feet",n:"Gentleman's Manicure",d:"Soak, shape, cuticle care, buff, hand and arm massage",g:35,m:28,t:30,k:"nails"},
- {id:"pedi",c:"Hands & Feet",n:"Gentleman's Pedicure",d:"Soak, callus work, nails, scrub, foot and calf massage",g:50,m:40,t:50,k:"nails"},
- {id:"mp",c:"Hands & Feet",n:"Manicure & Pedicure",d:"Both, back to back in the club chair",g:80,m:64,t:80,k:"nails"},
- {id:"shine",c:"Shoe Shine",n:"Shoe Shine",d:"Clean, condition, polish, buff — while you wait",g:12,m:8,t:15,k:"shine"},
- {id:"boot",c:"Shoe Shine",n:"Boot Shine",d:"Western and work boots, full treatment",g:18,m:12,t:20,k:"shine"},
- {id:"exotic",c:"Shoe Shine",n:"Exotic Leather Care",d:"Ostrich, gator, snake — cleaned and conditioned",g:30,m:24,t:30,k:"shine"}
-];
-const PK=[
- {n:"The Executive",p:"$110",d:"Cut & shave, manicure, and a shoe shine. One pour on the house.",ids:["combo","mani","shine"]},
- {n:"The Rustic Leaf",p:"$185",d:"Cut & shave, manicure and pedicure, boot shine, and a cigar from the house selection.",ids:["combo","mp","boot"]},
- {n:"The Groom",p:"$150",d:"The wedding-week ritual: cut, shave, manicure, shine. Ask about groups.",ids:["combo","mani","shine"]}
-];
-const PROS={barber:["Any barber","Barber 1","Barber 2","Barber 3"],nails:["Any nail tech","Nail tech 1","Nail tech 2"],shine:["Shine stand"]};
-const TIERS=[
- {n:"Lounge",p:"$75",f:["Private humidor locker","10% off cigars and the bar","Member spa pricing","Member-only evenings"]},
- {n:"Gentleman",p:"$135",b:1,f:["Everything in Lounge","One cut or shave every month","Unlimited shoe shines","Priority booking"]},
- {n:"Founders",p:"$275",f:["Everything in Gentleman","Monthly manicure & pedicure","Two guest passes a month","Private room credit"]}
-];
-const EV=[
- {w:"THURSDAYS · 7 PM",t:"Pour & Pair",d:"A bourbon matched to a cigar, walked through by the bar."},
- {w:"GAME DAYS",t:"Kickoff in the Lounge",d:"Every game on the screens and buckets on ice."},
- {w:"MONTHLY",t:"Cigar Maker Night",d:"A brand rep in house and event-only pricing on boxes."},
- {w:"SATURDAYS",t:"Fireside Sessions",d:"Live acoustic music by the hearth."}
-];
-const HRS=[["Barber & Spa Services","11 AM – 7 PM"],["Lounge · Monday – Thursday","11 AM – 12 AM"],["Lounge · Friday – Sunday","11 AM – 2 AM"]];
 const $=s=>document.querySelector(s);
-const cats=[...new Set(SVC.map(s=>s.c))].concat("Packages");let cur=cats[0];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const API=window.RL_API||"";
+let C=null,SVC=[],PK=[],PROS={},cats=[],cur="";
+const st={svc:new Set(),pro:{},time:null,taken:{}};
+const fmtT=(h,m)=>`${h>12?h-12:h}:${m<10?"0"+m:m} ${h>=12?"PM":"AM"}`;
 function drawMenu(){
- $("#tabs").innerHTML=cats.map(c=>`<button class="tab" role="tab" type="button" data-c="${c}" aria-selected="${c===cur}">${c}</button>`).join("");
+ $("#tabs").innerHTML=cats.map(c=>`<button class="tab" role="tab" type="button" data-c="${esc(c)}" aria-selected="${c===cur}">${esc(c)}</button>`).join("");
  const pk=cur==="Packages";
- $("#menuList").innerHTML=(pk?PK.map(p=>({n:p.n,d:p.d,g:+p.p.slice(1),m:Math.round(+p.p.slice(1)*.8),t:null})):SVC.filter(s=>s.c===cur)).map(s=>`<div class="item"><div><h3>${s.n}</h3><small>${s.d}</small>${s.t?`<span class="t">${s.t} min</span>`:""}</div><div class="p">$${s.g}</div><div class="p m">$${s.m}</div></div>`).join("");
+ $("#menuList").innerHTML=(pk?PK.map(p=>({n:p.n,d:p.d,g:+p.p,m:Math.round(+p.p*.8),t:null})):SVC.filter(s=>s.c===cur)).map(s=>`<div class="item"><div><h3>${esc(s.n)}</h3><small>${esc(s.d)}</small>${s.t?`<span class="t">${esc(s.t)} min</span>`:""}</div><div class="p">$${esc(s.g)}</div><div class="p m">$${esc(s.m)}</div></div>`).join("");
+}
+function render(){
+ SVC=C.services||[];PK=C.packages||[];PROS=C.pros||{};
+ cats=[...new Set(SVC.map(s=>s.c))];if(PK.length)cats.push("Packages");if(!cats.includes(cur))cur=cats[0];
+ drawMenu();
+ $("#pkList").innerHTML=PK.map(p=>`<div class="pkc"><h3>${esc(p.n)}</h3><div class="pr">$${esc(p.p)}</div><p>${esc(p.d)}</p><button class="btn line" type="button" data-pk="${esc((p.ids||[]).join(","))}">Book This</button></div>`).join("");
+ $("#tierList").innerHTML=(C.tiers||[]).map(t=>`<div class="tier${t.b?" best":""}">${t.b?'<span class="flag">MOST POPULAR</span>':""}<h3>${esc(t.n)}</h3><div class="pr">$${esc(t.p)}<small> / month</small></div><ul>${(t.f||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn${t.b?"":" line"}" href="#visit" data-join="${esc(t.n)}">Join the List</a></div>`).join("");
+ $("#evList").innerHTML=(C.events||[]).map(e=>`<div class="ev"><div class="w">${esc(e.w)}</div><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></div>`).join("");
+ $("#hrs").innerHTML=(C.hours||[]).map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join("");
+ document.querySelectorAll(".fine,.sample-tag").forEach(e=>e.hidden=!C.samples);
+ all();slots();
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cur=b.dataset.c;drawMenu()}});
-$("#pkList").innerHTML=PK.map(p=>`<div class="pkc"><h3>${p.n}</h3><div class="pr">${p.p}</div><p>${p.d}</p><button class="btn line" type="button" data-pk="${p.ids.join(",")}">Book This</button></div>`).join("");
-$("#tierList").innerHTML=TIERS.map(t=>`<div class="tier${t.b?" best":""}">${t.b?'<span class="flag">MOST POPULAR</span>':""}<h3>${t.n}</h3><div class="pr">${t.p}<small> / month</small></div><ul>${t.f.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn${t.b?"":" line"}" href="#visit">Join the List</a></div>`).join("");
-$("#evList").innerHTML=EV.map(e=>`<div class="ev"><div class="w">${e.w}</div><h3>${e.t}</h3><p>${e.d}</p></div>`).join("");
-$("#hrs").innerHTML=HRS.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td></tr>`).join("");
-
-const st={svc:new Set(),pro:{},time:null};
 const kinds=()=>[...new Set(SVC.filter(s=>st.svc.has(s.id)).map(s=>s.k))];
-function drawSvc(){$("#pickSvc").innerHTML=SVC.map(s=>`<button type="button" class="chip" data-s="${s.id}" aria-pressed="${st.svc.has(s.id)}">${s.n}<small>$${s.g} · ${s.t} min</small></button>`).join("")}
+function drawSvc(){$("#pickSvc").innerHTML=SVC.map(s=>`<button type="button" class="chip" data-s="${esc(s.id)}" aria-pressed="${st.svc.has(s.id)}">${esc(s.n)}<small>$${esc(s.g)} · ${esc(s.t)} min</small></button>`).join("")}
 function drawPro(){const k=kinds();if(!k.length){$("#pickPro").innerHTML='<span class="empty">Pick a service first.</span>';return}
- $("#pickPro").innerHTML=k.map(kk=>{if(!st.pro[kk])st.pro[kk]=PROS[kk][0];return PROS[kk].map(p=>`<button type="button" class="chip" data-k="${kk}" data-p="${p}" aria-pressed="${st.pro[kk]===p}">${p}</button>`).join("")}).join('<span style="flex-basis:100%"></span>')}
-function slots(){const v=$("#date").value;if(!v){$("#pickTime").innerHTML='<span class="empty">Choose a date first.</span>';return}
- const d=new Date(v+"T12:00"),dw=d.getDay();
- const start=11,out=[];
- for(let h=start;h<19;h++)for(const m of[0,30]){const seed=(d.getDate()*7+h*3+m)%9,t=`${h>12?h-12:h}:${m?"30":"00"} ${h>=12?"PM":"AM"}`;
-  out.push(`<button type="button" class="chip" data-t="${t}" ${seed===0||seed===4?"disabled":""} aria-pressed="${st.time===t}">${t}</button>`)}
+ $("#pickPro").innerHTML=k.map(kk=>{const list=PROS[kk]&&PROS[kk].length?PROS[kk]:["Any available"];if(!list.includes(st.pro[kk]))st.pro[kk]=list[0];return list.map(p=>`<button type="button" class="chip" data-k="${esc(kk)}" data-p="${esc(p)}" aria-pressed="${st.pro[kk]===p}">${esc(p)}</button>`).join("")}).join('<span style="flex-basis:100%"></span>')}
+function slots(){const v=$("#date").value;if(!v||!C){$("#pickTime").innerHTML='<span class="empty">Choose a date first.</span>';return}
+ const bk=C.booking||{open:11,close:19,step:30,closedDays:[]},dw=new Date(v+"T12:00").getDay();
+ if((bk.closedDays||[]).includes(dw)){$("#pickTime").innerHTML='<span class="empty">The spa is closed that day. Pick another date.</span>';st.time=null;return}
+ const now=new Date(),today=v===now.toISOString().slice(0,10),out=[],cap=Math.max(1,(PROS.barber||[1,1]).length-1);
+ for(let mins=bk.open*60;mins<bk.close*60;mins+=(+bk.step||30)){const h=Math.floor(mins/60),m=mins%60,t=fmtT(h,m);
+  const past=today&&(h*60+m)<=now.getHours()*60+now.getMinutes(),full=(st.taken[t]||0)>=cap;
+  out.push(`<button type="button" class="chip" data-t="${t}" ${past||full?"disabled":""} aria-pressed="${st.time===t}">${t}</button>`)}
  $("#pickTime").innerHTML=out.join("")}
-function ticket(){const sel=SVC.filter(s=>st.svc.has(s.id)),mem=$("#mem").checked,pr=s=>mem?s.m:s.g;
- $("#lines").innerHTML=sel.length?sel.map(s=>`<div class="ln"><span>${s.n}</span><span class="p">$${pr(s)}</span></div>`).join(""):'<p class="empty">No services selected.</p>';
- $("#tot").textContent="$"+sel.reduce((a,s)=>a+pr(s),0);$("#dur").textContent="About "+sel.reduce((a,s)=>a+s.t,0)+" min"+(st.time?" · "+st.time:"")}
+async function loadTaken(){st.taken={};const v=$("#date").value;if(!v||!API&&location.protocol==="file:")return slots();
+ try{const r=await fetch(API+"/api/taken?date="+v);if(r.ok)st.taken=await r.json()}catch(e){} slots()}
+function ticket(){const sel=SVC.filter(s=>st.svc.has(s.id)),mem=$("#mem").checked,pr=s=>+(mem?s.m:s.g);
+ $("#lines").innerHTML=sel.length?sel.map(s=>`<div class="ln"><span>${esc(s.n)}</span><span class="p">$${pr(s)}</span></div>`).join(""):'<p class="empty">No services selected.</p>';
+ $("#tot").textContent="$"+sel.reduce((a,s)=>a+pr(s),0);$("#dur").textContent="About "+sel.reduce((a,s)=>a+(+s.t||0),0)+" min"+(st.time?" · "+st.time:"")}
 const all=()=>{drawSvc();drawPro();ticket()};
 $("#date").min=new Date().toISOString().slice(0,10);
 $("#pickSvc").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const id=b.dataset.s;st.svc.has(id)?st.svc.delete(id):st.svc.add(id);all()});
 $("#pickPro").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;st.pro[b.dataset.k]=b.dataset.p;drawPro()});
 $("#pickTime").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;st.time=b.dataset.t;slots();ticket()});
-$("#date").addEventListener("change",()=>{st.time=null;slots();ticket()});
+$("#date").addEventListener("change",()=>{st.time=null;loadTaken();ticket()});
 $("#mem").addEventListener("change",ticket);
-$("#pkList").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;st.svc=new Set(b.dataset.pk.split(","));all();$("#book").scrollIntoView()});
-$("#go").addEventListener("click",()=>{const err=$("#err"),nm=$("#nm").value.trim(),ph=$("#ph").value.replace(/\D/g,"");
+$("#pkList").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;st.svc=new Set(b.dataset.pk.split(",").filter(Boolean));all();$("#book").scrollIntoView()});
+$("#go").addEventListener("click",async()=>{const err=$("#err"),go=$("#go"),nm=$("#nm").value.trim(),ph=$("#ph").value.replace(/\D/g,"");
  if(!st.svc.size)return err.textContent="Choose at least one service.";
  if(!$("#date").value||!st.time)return err.textContent="Choose a date and time.";
  if(!nm)return err.textContent="Add your name.";
  if(ph.length<10)return err.textContent="Add a 10-digit mobile number.";
- err.textContent="";const d=new Date($("#date").value+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
- $("#doneTxt").textContent=`${nm}, you're set for ${d} at ${st.time} with ${kinds().map(k=>st.pro[k]).join(", ")}. We'll text ${ph.slice(0,3)}-${ph.slice(3,6)}-${ph.slice(6,10)} to confirm. Your first pour is on us.`;
- $("#tk").style.display="none";$("#done").classList.add("on")});
+ err.textContent="";go.disabled=true;go.textContent="Sending…";
+ const pros={};for(const k of kinds())pros[k]=st.pro[k];
+ try{const r=await fetch(API+"/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({services:[...st.svc],pros,date:$("#date").value,time:st.time,name:nm,phone:ph,party:$("#party").value,notes:$("#nt").value,member:$("#mem").checked})});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"Could not book");
+  const d=new Date($("#date").value+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  $("#doneTxt").textContent=`${nm}, your request for ${d} at ${st.time} is in. We'll text ${ph.slice(0,3)}-${ph.slice(3,6)}-${ph.slice(6,10)} to confirm. Your first pour is on us.`;
+  $("#tk").style.display="none";$("#done").classList.add("on")}
+ catch(e){err.textContent="We couldn't send that just now. Please try again in a moment."}
+ finally{go.disabled=false;go.textContent="Request Appointment"}});
 $("#again").addEventListener("click",()=>{st.svc.clear();st.pro={};st.time=null;$("#form").reset();all();slots();$("#tk").style.display="";$("#done").classList.remove("on")});
-$("#join").addEventListener("click",()=>{const v=$("#em").value.trim();$("#joined").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"You're on the list. See you by the fire.":"Enter a valid email."});
+async function inquire(kind,contact,name,message){const r=await fetch(API+"/api/inquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,contact,name,message})});if(!r.ok)throw 0}
+$("#join").addEventListener("click",async()=>{const v=$("#em").value.trim(),out=$("#joined");if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return out.textContent="Enter a valid email.";
+ try{await inquire("list",v,"",$("#em").dataset.tier?("Interested in "+$("#em").dataset.tier+" membership"):"");out.textContent="You're on the list. See you by the fire.";$("#em").value=""}catch(e){out.textContent="Couldn't save that. Try again."}});
+document.addEventListener("click",e=>{const j=e.target.closest("[data-join]");if(j){$("#em").dataset.tier=j.dataset.join;$("#em").placeholder="Email for "+j.dataset.join+" membership";setTimeout(()=>$("#em").focus(),400)}});
+$("#prSend").addEventListener("click",async()=>{const n=$("#prName").value.trim(),c=$("#prContact").value.trim(),m=$("#prMsg").value.trim(),o=$("#prOut");
+ if(!c)return o.textContent="Add a phone or email.";try{await inquire("private room",c,n,m);o.textContent="Thanks — we'll reach out to plan it.";$("#prForm").reset()}catch(e){o.textContent="Couldn't send. Try again."}});
 const nav=$("#nav");const onS=()=>nav.classList.toggle("solid",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
-drawMenu();all();
+(async()=>{for(const url of [API+"/api/content","defaults.json"]){try{const r=await fetch(url);if(r.ok){C=await r.json();break}}catch(e){}}
+ if(!C)C={services:[],packages:[],pros:{},tiers:[],events:[],hours:[],booking:{open:11,close:19,step:30}};render()})();
 
 /* ---- fireplace: 2D firebox (brick, logs, coals, embers) + WebGL flame shader ---- */
 const cv=$("#fire"),ctx0=cv.getContext("2d"),lc=$("#logs"),ctx1=lc.getContext("2d"),fl=$("#flame");let ctx=ctx0,glow=$("#glow");
