@@ -19,7 +19,7 @@ Website for **Rustic Leaf Gentlemen's Spa & Cigar Lounge**, 2100 E. Griffin Pkwy
 - API: `server.js` (Node, only dep `pg`) on Render web service rustic-leaf-api — bookings, inquiries, editable content (defaults.json seeds it), PIN admin. Env: DATABASE_URL, ADMIN_PIN (0000 for now), SESSION_SECRET, ALLOWED_ORIGINS.
 - Render static site, publish path `./`, no build. Auto-deploys on push to `main`.
 - Hero: their lounge photo with a WebGL shader fire (canvases #fire back, #flame shader, #logs front) drawn into the fireplace opening
-  (`#fire` positioned at left 37.7% / top 36.2% / 24.8% x 21.1% of the 2016x1512 photo).
+  (opening at left 37.9% / top 35.85% / 25% x 22.15% of the corrected photo; #mantel SVG uses 2016x1512 coords).
 
 ## Brand (from their Facebook graphics)
 Black backgrounds, gold-foil serif (Cinzel), gold script (Great Vibes), Montserrat body,
@@ -44,6 +44,7 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Fancy fireplace: Nero Marquina black-marble surround with gold fluted pilasters, corbels, keystone and RL cartouche (SVG #mantel in photo coordinates). Hero photo perspective-corrected (chimney squared), denoised, CLAHE local contrast, sharpened, upscaled to 3024px; lighter overlay so the sign reads.
 - 2026-11-27 — Fire now real footage: Mixkit clip #2707 (Mixkit Stock Video Free License, commercial use OK) cropped into the hearth (#firevid). API caches it and serves /fire.mp4 (Range support); falls back to assets.mixkit.co, then to the shader fire.
 - 2026-11-27 — Admin back office (dashboard tiles drill down, bookings with status actions, inquiries/email list, editors for menu, packages, staff, membership, events, hours, booking times, sample-notes toggle). Site loads content from the API; bookings, private-room inquiries and email sign-ups save to Postgres.
 - 2026-11-27 — Fire rebuilt as a WebGL noise-shader flame (logs + coals drawn in front, firebox brick behind) for realism.

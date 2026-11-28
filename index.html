@@ -37,13 +37,14 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;font-weight:6
 .hero{position:relative;height:min(94vh,900px);min-height:560px;overflow:hidden;background:#000}
 .stage{position:absolute;left:50%;top:50%;width:max(100%,calc(min(94vh,900px)*1.3333));aspect-ratio:2016/1512;transform:translate(-50%,-50%)}
 .stage{top:0;transform:translate(-50%,-17%)}
-.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.62) saturate(.9) contrast(1.05)}
-#fire,#flame,#logs,#firevid{position:absolute;left:37.7%;top:36.2%;width:24.8%;height:21.1%;display:block}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.78) contrast(1.18) saturate(1.06)}
+#fire,#flame,#logs,#firevid{position:absolute;left:37.9%;top:35.85%;width:25%;height:22.15%;display:block}
+#mantel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #firevid{overflow:hidden;opacity:0;transition:opacity 1.2s;background:#000;box-shadow:inset 0 14px 18px -6px #000}
 #firevid.on{opacity:1}#firevid video{position:absolute;width:171%;height:159%;left:-15.4%;top:-47.7%;object-fit:fill;filter:saturate(1.08) contrast(1.05)}
 #firevid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 16px rgba(0,0,0,.85),inset 10px 0 14px rgba(0,0,0,.6),inset -10px 0 14px rgba(0,0,0,.6)}#flame{mix-blend-mode:screen}
 .glow{position:absolute;left:20%;top:18%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,140,50,.32),rgba(255,110,30,.12) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 22%,rgba(0,0,0,.1) 45%,rgba(8,7,6,.94) 82%,var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 13%,transparent 50%,rgba(8,7,6,.94) 84%,var(--bg))}
 .hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(14px,3vh,36px);text-align:center;padding:0 18px}
 .hero h1{font-size:clamp(40px,6.6vw,80px);margin:0;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 18px rgba(0,0,0,.8))}
 .hero .script{font-family:'Great Vibes',cursive;font-size:clamp(30px,3.6vw,44px);color:#f4e2ae;margin:-8px 0 0;line-height:1}
@@ -135,6 +136,75 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
   <div class="stage" aria-hidden="true">
     <img src="hero.jpg" alt="">
     <div class="glow" id="glow"></div>
+    <svg id="mantel" viewBox="0 0 2016 1512" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+  <filter id="marble" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+   <feTurbulence type="turbulence" baseFrequency="0.0032 0.009" numOctaves="5" seed="11" result="t"/>
+   <feColorMatrix in="t" type="matrix" values="0 0 0 0 .86  0 0 0 0 .8  0 0 0 0 .7  -24 0 0 0 .75" result="veins"/><feGaussianBlur in="veins" stdDeviation=".6" result="veins"/>
+   <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="3" result="n"/>
+   <feColorMatrix in="n" type="matrix" values=".09 0 0 0 .025  .08 0 0 0 .022  .07 0 0 0 .02  0 0 0 0 1" result="base"/>
+   <feComposite in="veins" in2="base" operator="over" result="m"/>
+   <feComposite in="m" in2="SourceGraphic" operator="in"/>
+  </filter>
+  <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1714"/><stop offset=".45" stop-color="#0b0a09"/><stop offset=".7" stop-color="#14110f"/><stop offset="1" stop-color="#060505"/></linearGradient>
+  <clipPath id="body"><path d="M640 486H1376V880H1262V545H758V880H640Z"/><rect x="604" y="452" width="808" height="36"/><rect x="610" y="872" width="796" height="40"/></clipPath>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".35" stop-color="#c69a4f"/><stop offset=".55" stop-color="#8a6326"/><stop offset=".8" stop-color="#e9cd88"/><stop offset="1" stop-color="#7a5520"/></linearGradient>
+  <linearGradient id="goldh" x1="0" x2="1"><stop offset="0" stop-color="#7a5520"/><stop offset=".3" stop-color="#f3dc9c"/><stop offset=".55" stop-color="#b48740"/><stop offset=".8" stop-color="#f6e2a8"/><stop offset="1" stop-color="#7a5520"/></linearGradient>
+  <linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="colshade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  <radialGradient id="firelight" cx="1010" cy="800" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".3"/><stop offset=".6" stop-color="#ff6a1a" stop-opacity=".12"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+  <filter id="drop" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".8"/></filter>
+  <g id="flute"><rect width="9" height="250" rx="4.5" fill="#050404"/><rect x="1" width="2" height="250" fill="url(#gold)" opacity=".55"/></g>
+ </defs>
+ <g transform="translate(6 -3)">
+ <g filter="url(#drop)">
+  <!-- marble body: frieze + two pilasters, opening cut out -->
+  <path d="M640 486H1376V880H1262V545H758V880H640Z" fill="url(#stone)"/>
+  <path d="M640 486H1376V880H1262V545H758V880H640Z" fill="url(#shade)"/>
+  <!-- Nero Marquina veining -->
+  <g clip-path="url(#body)" fill="none" stroke-linecap="round">
+   <g stroke="#e9e2d4" opacity=".28" stroke-width="1.6"><path d="M600 470c60 6 90-4 150 8s110-10 180 4 140-12 210 0 120-8 180 6 100-6 120-2"/><path d="M640 600c20 40 10 80 34 120s6 90 30 140"/><path d="M1300 520c-10 50 22 90 6 140s24 90 10 150s20 50 10 70"/><path d="M700 500c80 10 120 30 210 22s150 14 240 0 160 10 220 4"/><path d="M620 885c120-6 200 12 330 2s260 14 380-2s60 8 80 6"/></g>
+   <g stroke="#c9a15a" opacity=".35" stroke-width="1"><path d="M660 560c14 60-6 120 18 190s-4 100 8 130"/><path d="M1340 560c-18 70 10 120-8 180s14 110 4 140"/><path d="M760 505c90 18 160-6 240 8s180-12 250 4"/></g>
+   <g stroke="#ffffff" opacity=".12" stroke-width="5"><path d="M690 640c10 60-4 110 16 170"/><path d="M1320 600c-6 60 8 120-4 200"/></g>
+  </g>
+  <!-- pilaster shading + gold fluting -->
+  <rect x="640" y="545" width="118" height="335" fill="url(#colshade)"/><rect x="1262" y="545" width="114" height="335" fill="url(#colshade)"/>
+  <g><use href="#flute" x="668" y="600"/><use href="#flute" x="690" y="600"/><use href="#flute" x="712" y="600"/><use href="#flute" x="734" y="600"/>
+     <use href="#flute" x="1287" y="600"/><use href="#flute" x="1309" y="600"/><use href="#flute" x="1331" y="600"/><use href="#flute" x="1353" y="600"/></g>
+  <!-- capitals -->
+  <rect x="650" y="560" width="98" height="14" fill="url(#gold)"/><rect x="656" y="576" width="86" height="6" fill="url(#gold)" opacity=".8"/>
+  <rect x="1270" y="560" width="98" height="14" fill="url(#gold)"/><rect x="1276" y="576" width="86" height="6" fill="url(#gold)" opacity=".8"/>
+  <!-- frieze trims + cartouche -->
+  <rect x="640" y="486" width="736" height="6" fill="url(#goldh)"/>
+  <rect x="758" y="537" width="504" height="8" fill="url(#goldh)"/>
+  <g transform="translate(1008 515)">
+   <ellipse rx="70" ry="22" fill="#050404" stroke="url(#goldh)" stroke-width="3"/>
+   <path d="M-40 0c14-12 26-12 40 0c14 12 26 12 40 0" fill="none" stroke="url(#goldh)" stroke-width="2.5"/>
+   <path d="M6 9C-4 1 -2 -12 14 -19c3 10 0 21-8 28Z" fill="url(#gold)"/>
+   <text x="-14" y="8" font-family="Cinzel,serif" font-size="22" font-weight="700" fill="url(#gold)">R</text>
+  </g>
+  <g fill="none" stroke="url(#goldh)" stroke-width="2.5" opacity=".9"><path d="M790 515h120M1106 515h120"/><circle cx="780" cy="515" r="5"/><circle cx="1236" cy="515" r="5"/></g>
+  <!-- inner gold bead around the opening -->
+  <path d="M758 880V545H1262V880" fill="none" stroke="url(#gold)" stroke-width="10"/><path d="M751 880V538H1269V880" fill="none" stroke="#f6e2a8" stroke-width="1.2" opacity=".6"/>
+  <path d="M770 880V557H1250V880" fill="none" stroke="#0a0806" stroke-width="5"/>
+  <!-- mantel shelf with crown molding -->
+  <rect x="616" y="470" width="784" height="18" fill="url(#stone)"/>
+  <rect x="604" y="452" width="808" height="22" rx="3" fill="url(#stone)"/>
+  <rect x="604" y="452" width="808" height="22" rx="3" fill="url(#shade)"/>
+  <rect x="604" y="472" width="808" height="4" fill="url(#goldh)"/>
+  <rect x="616" y="486" width="784" height="3" fill="url(#goldh)" opacity=".7"/>
+  <!-- gold corbels under the shelf -->
+  <g fill="url(#gold)"><path d="M644 489h52c0 26-18 44-42 48c10-14 8-30-10-36z"/><path d="M1372 489h-52c0 26 18 44 42 48c-10-14-8-30 10-36z"/></g>
+  <!-- keystone over opening -->
+  <path d="M990 545h36l-6 22h-24z" fill="url(#gold)"/>
+  <!-- bevel highlight on shelf + frieze -->
+  <rect x="604" y="453" width="808" height="2" fill="#fff" opacity=".35"/><rect x="640" y="493" width="736" height="1.5" fill="#fff" opacity=".18"/>
+  <!-- hearth -->
+  <rect x="610" y="872" width="796" height="40" fill="url(#stone)"/><rect x="610" y="872" width="796" height="4" fill="url(#goldh)"/>
+ </g>
+</g>
+ <rect id="flick" x="600" y="440" width="820" height="480" fill="url(#firelight)" style="mix-blend-mode:screen"/>
+</svg>
     <canvas id="fire"></canvas><canvas id="flame"></canvas><canvas id="logs"></canvas><div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>
   </div>
   <div class="copy">
@@ -436,7 +506,7 @@ const fv=$("#fv"),fw=$("#firevid");let live=false;
 for(const src of [API+"/fire.mp4","https://assets.mixkit.co/videos/2707/2707-720.mp4"]){const so=document.createElement("source");so.src=src;so.type="video/mp4";fv.appendChild(so)}
 fv.addEventListener("playing",()=>{live=true;fw.classList.add("on")});
 fv.play&&fv.play().catch(()=>{});
-const glowLoop=t=>{if(live){glow.style.opacity=(.65+.25*Math.sin(t/180)+.1*Math.random()).toFixed(2)}requestAnimationFrame(glowLoop)};
+const flick=document.getElementById('flick');const glowLoop=t=>{const v=.65+.25*Math.sin(t/180)+.1*Math.random();if(live)glow.style.opacity=v.toFixed(2);if(flick)flick.style.opacity=(.55+.45*v).toFixed(2);requestAnimationFrame(glowLoop)};
 requestAnimationFrame(frame);requestAnimationFrame(glowLoop);
 }
 </script>
