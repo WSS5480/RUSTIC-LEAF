@@ -22,19 +22,29 @@ function send(res,code,obj,req){const o=req&&req.headers.origin;const h={"Conten
 const body=req=>new Promise((ok,no)=>{let d="";req.on("data",c=>{d+=c;if(d.length>2e5){no(new Error("too big"));req.destroy()}});req.on("end",()=>{try{ok(d?JSON.parse(d):{})}catch(e){no(e)}})});
 const STATIC={"/":"index.html","/index.html":"index.html","/admin":"admin.html","/admin.html":"admin.html","/hero.jpg":"hero.jpg","/defaults.json":"defaults.json","/config.js":"config.js"};
 const TYPES={html:"text/html; charset=utf-8",jpg:"image/jpeg",json:"application/json",js:"text/javascript"};
-// Fireplace footage: Pexels video #35042279 "Warm and cozy fireplace with dancing flames" (Pexels license: free commercial use), fetched once and served from here with Range support.
-const FIRE_SRC=process.env.FIRE_VIDEO_URL||"https://videos.pexels.com/video-files/35042279/14844510_1280_720_30fps.mp4";let fireBuf=null,fireLoading=null;
-async function fire(){if(fireBuf)return fireBuf;if(!fireLoading)fireLoading=fetch(FIRE_SRC).then(r=>{if(!r.ok)throw new Error("fire "+r.status);return r.arrayBuffer()}).then(b=>fireBuf=Buffer.from(b)).finally(()=>fireLoading=null);return fireLoading}
-fire().catch(e=>console.error("fire prefetch",e.message));
-async function serveFire(req,res){let b;try{b=await fire()}catch(e){res.writeHead(502);return res.end()}
- const h={"Content-Type":"video/mp4","Accept-Ranges":"bytes","Cache-Control":"public, max-age=604800","Access-Control-Allow-Origin":"*"};const r=/bytes=(\d*)-(\d*)/.exec(req.headers.range||"");
+// Fireplace footage: Pexels video #35042279 "Warm and cozy fireplace with dancing flames" (Pexels license: free commercial use).
+// 960x540 is plenty for the hearth box. Cached in memory after first fetch; until cached, Range requests are proxied
+// straight to Pexels so the first frame never waits on the full download. /fire.jpg is a still of the same clip (instant poster).
+const FIRE_SRC=process.env.FIRE_VIDEO_URL||"https://videos.pexels.com/video-files/35042279/14844509_960_540_30fps.mp4";
+const POSTER_SRC="https://images.pexels.com/videos/35042279/burning-cozy-fire-fireplace-35042279.jpeg?auto=compress&cs=tinysrgb&w=960";
+const cache={};const loading={};
+function grab(key,url){if(cache[key])return Promise.resolve(cache[key]);if(!loading[key])loading[key]=fetch(url).then(r=>{if(!r.ok)throw new Error(key+" "+r.status);return r.arrayBuffer()}).then(b=>cache[key]=Buffer.from(b)).finally(()=>delete loading[key]);return loading[key]}
+grab("mp4",FIRE_SRC).catch(e=>console.error("fire prefetch",e.message));grab("jpg",POSTER_SRC).catch(e=>console.error("poster prefetch",e.message));
+const MEDIA_H={"Accept-Ranges":"bytes","Cache-Control":"public, max-age=604800","Access-Control-Allow-Origin":"*"};
+async function serveFire(req,res){const b=cache.mp4,range=req.headers.range||"";
+ if(!b){grab("mp4",FIRE_SRC).catch(()=>{});try{const up=await fetch(FIRE_SRC,{headers:range?{Range:range}:{}});const h={...MEDIA_H,"Content-Type":"video/mp4"};
+   for(const k of ["content-length","content-range"]){const v=up.headers.get(k);if(v)h[k]=v}res.writeHead(up.status,h);
+   if(req.method==="HEAD")return res.end();const rd=up.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;res.write(value)}return res.end()}catch(e){res.writeHead(502);return res.end()}}
+ const h={...MEDIA_H,"Content-Type":"video/mp4"},r=/bytes=(\d*)-(\d*)/.exec(range);
  if(r){const start=r[1]?+r[1]:0,end=r[2]?Math.min(+r[2],b.length-1):b.length-1;if(start>=b.length){res.writeHead(416,{"Content-Range":`bytes */${b.length}`});return res.end()}
-  res.writeHead(206,{...h,"Content-Range":`bytes ${start}-${end}/${b.length}`,"Content-Length":end-start+1});return res.end(b.subarray(start,end+1))}
- res.writeHead(200,{...h,"Content-Length":b.length});res.end(b)}
+  res.writeHead(206,{...h,"Content-Range":`bytes ${start}-${end}/${b.length}`,"Content-Length":end-start+1});return res.end(req.method==="HEAD"?undefined:b.subarray(start,end+1))}
+ res.writeHead(200,{...h,"Content-Length":b.length});res.end(req.method==="HEAD"?undefined:b)}
+async function servePoster(req,res){try{const b=await grab("jpg",POSTER_SRC);res.writeHead(200,{...MEDIA_H,"Content-Type":"image/jpeg","Content-Length":b.length});res.end(b)}catch(e){res.writeHead(502);res.end()}}
 const server=http.createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,"http://x"),p=u.pathname,m=req.method;
   if(p==="/fire.mp4"&&(m==="GET"||m==="HEAD"))return serveFire(req,res);
+  if(p==="/fire.jpg"&&m==="GET")return servePoster(req,res);
   if(m==="OPTIONS")return send(res,204,undefined,req);
   if(m==="GET"&&STATIC[p]){const f=path.join(__dirname,STATIC[p]);res.writeHead(200,{"Content-Type":TYPES[f.split(".").pop()]});return fs.createReadStream(f).pipe(res)}
   if(p==="/health")return send(res,200,{ok:true,db:!!pool},req);

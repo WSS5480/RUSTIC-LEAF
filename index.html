@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rustic Leaf | Gentlemen's Spa & Cigar Lounge</title>
 <script src="config.js"></script>
+<link rel="preload" as="image" href="https://rustic-leaf-api.onrender.com/fire.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://rustic-leaf-api.onrender.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,9 +42,8 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;font-weight:6
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.78) contrast(1.18) saturate(1.06)}
 #firevid{position:absolute;left:37.9%;top:35.85%;width:25%;height:22.15%;display:block}
 #mantel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#firevid{overflow:hidden;background:radial-gradient(ellipse 60% 35% at 50% 92%,#5a1d06,#1a0703 55%,#050201)}
-#firevid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .5s;filter:contrast(1.06) saturate(1.05)}
-#firevid.on video{opacity:1}
+#firevid{overflow:hidden;background:#120603 url(https://rustic-leaf-api.onrender.com/fire.jpg) 50% 62%/cover no-repeat}
+#firevid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:contrast(1.06) saturate(1.05)}
 #firevid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 16px rgba(0,0,0,.85),inset 10px 0 14px rgba(0,0,0,.6),inset -10px 0 14px rgba(0,0,0,.6)}
 .glow{position:absolute;left:20%;top:18%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,140,50,.32),rgba(255,110,30,.12) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 13%,transparent 50%,rgba(8,7,6,.94) 84%,var(--bg))}
@@ -206,7 +207,7 @@ footer{padding:30px 18px;text-align:center;font-size:13.5px;color:var(--mute);bo
 </g>
  <rect id="flick" x="600" y="440" width="820" height="480" fill="url(#firelight)" style="mix-blend-mode:screen"/>
 </svg>
-    <div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="https://rustic-leaf-api.onrender.com/fire.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/35042279/14844510_1280_720_30fps.mp4" type="video/mp4"></video></div>
+    <div id="firevid"><video id="fv" muted autoplay loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture poster="https://rustic-leaf-api.onrender.com/fire.jpg"><source src="https://rustic-leaf-api.onrender.com/fire.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/35042279/14844509_960_540_30fps.mp4" type="video/mp4"></video></div>
   </div>
   <div class="copy">
     <div class="soon">VETERAN-OWNED · MISSION, TEXAS</div>
@@ -429,8 +430,7 @@ const nav=$("#nav");const onS=()=>nav.classList.toggle("solid",scrollY>40);addEv
  if(!C)C={services:[],packages:[],pros:{},tiers:[],events:[],hours:[],booking:{open:11,close:19,step:30}};render()})();
 
 /* ---- fireplace: real fire footage (Pexels #35042279), served by the API; warm light on the marble follows it ---- */
-const fv=$("#fv"),fw=$("#firevid"),glow=$("#glow"),flick=document.getElementById("flick");
-fv.addEventListener("playing",()=>fw.classList.add("on"),{once:true});
+const fv=$("#fv"),glow=$("#glow"),flick=document.getElementById("flick");
 fv.play&&fv.play().catch(()=>{});
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const glowLoop=t=>{const v=.68+.22*Math.sin(t/180)+.1*Math.random();glow.style.opacity=v.toFixed(2);if(flick)flick.style.opacity=(.55+.45*v).toFixed(2);if(!still)requestAnimationFrame(glowLoop)};

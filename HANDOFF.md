@@ -45,6 +45,7 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Fire loads instantly: /fire.jpg poster (same clip's still) shows as the firebox background before any video bytes; clip switched to 960x540 (15 MB vs 22 MB); until the API's memory cache is warm, /fire.mp4 Range requests are proxied straight to Pexels. Removed the fade-in step.
 - 2026-11-27 — Removed all drawn/WebGL fire code (it flashed before the video). Fire is now only real footage: Pexels #35042279 (dark firebox, logs laid across, tall even flames) chosen as the fancier fire; ember glow shows for the half-second before it plays.
 - 2026-11-27 — Fancy fireplace: Nero Marquina black-marble surround with gold fluted pilasters, corbels, keystone and RL cartouche (SVG #mantel in photo coordinates). Hero photo perspective-corrected (chimney squared), denoised, CLAHE local contrast, sharpened, upscaled to 3024px; lighter overlay so the sign reads.
 - 2026-11-27 — Fire now real footage: Mixkit clip #2707 (Mixkit Stock Video Free License, commercial use OK) cropped into the hearth (#firevid). API caches it and serves /fire.mp4 (Range support); falls back to assets.mixkit.co, then to the shader fire.
