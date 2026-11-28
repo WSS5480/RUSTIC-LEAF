@@ -28,6 +28,7 @@ Tagline: "A refined take on the gentlemen's spa & cigar lounge." / "Becoming you
 Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 
 ## Decisions (date — decision — reason)
+- 2026-11-27 — Use the client's own photos/videos from their official site — Steve asked to use rusticleafllc.com, add what's missing and improve it (incl. their smoke drink).
 - 2026-11-27 — One fire only: real video, no code-drawn fallback — Steve saw the old fire flash before the video; don't layer new code over old code.
 - 2026-11-27 — Real fireplace video instead of generated flames — Steve: code-drawn logs and fire don't look real.
 - 2026-11-27 — Brand look follows the Facebook renderings, not the room photo — Steve said FB renderings are the basis.
@@ -48,6 +49,7 @@ Veteran-Owned • Premium Cigars • Crafted Cocktails • Private Atmosphere.
 6. Steve's note "Owner dosea also" was cut off — ask what else the owner offers.
 
 ## Change log
+- 2026-11-27 — Uses Rustic Leaf's own media from rusticleafllc.com/assets (served and cached by the API at /media/<file>, whitelist in server.js): gold monogram in nav, lounge photo in About, barber-chair video in Spa, shoe-shine video behind Shoe Shine, smoked Old Fashioned loop behind the Lounge, humidor photo behind Cigars, private-room photo in Events, handshake behind Membership, real product photos in Shop, storefront at dusk in Visit, og-share image. Drink Menu is a "smoke stage": their smoked Old Fashioned cloche video fixed behind the menu, dimming as you scroll; Cigar List sits on the humidor photo. Section rail with scroll-spy (desktop) / section dropdown (phone); search kept. Section videos lazy-load and pause off-screen.
 - 2026-11-27 — Rebuilt on the official site's real content (rusticleafllc.com, by Veritas One): spa menu (cash prices, card +4%), shoe shine ladder (ShoeShineUS / The Dapper Chaplain), 211-item drink menu and 66-cigar list as searchable full-screen sheets (#drinks, #cigars), real hours/phone/email/Instagram, house rules, private hire (20 seated / 60 buyout) with inquiry form, membership founding list, shop with reserve-for-pickup, map, FAQ, newsletter, LocalBusiness schema. Admin: editors for Spa & Shine, Drink Menu, Cigar List, Pairings, Events, Membership, Shop, Staff, Hours & Contact (+card fee). defaults.json version 2 reseeds the DB content once on deploy.
 - 2026-11-27 — Photo re-graded: blue cast removed (warm white balance, more in shadows), gentler local contrast and sharpening (no HDR halos), same perspective fix. Hero taller and photo shifted so the Rustic Leaf sign sits below the nav; hero paragraph removed to keep the fireplace clear.
 - 2026-11-27 — Fire loads instantly: /fire.jpg poster (same clip's still) shows as the firebox background before any video bytes; clip switched to 960x540 (15 MB vs 22 MB); until the API's memory cache is warm, /fire.mp4 Range requests are proxied straight to Pexels. Removed the fade-in step.

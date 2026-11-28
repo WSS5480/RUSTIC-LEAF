@@ -25,29 +25,35 @@ function send(res,code,obj,req){const o=req&&req.headers.origin;const h={"Conten
 const body=req=>new Promise((ok,no)=>{let d="";req.on("data",c=>{d+=c;if(d.length>2e5){no(new Error("too big"));req.destroy()}});req.on("end",()=>{try{ok(d?JSON.parse(d):{})}catch(e){no(e)}})});
 const STATIC={"/":"index.html","/index.html":"index.html","/admin":"admin.html","/admin.html":"admin.html","/hero.jpg":"hero.jpg","/defaults.json":"defaults.json","/config.js":"config.js"};
 const TYPES={html:"text/html; charset=utf-8",jpg:"image/jpeg",json:"application/json",js:"text/javascript"};
-// Fireplace footage: Pexels video #35042279 "Warm and cozy fireplace with dancing flames" (Pexels license: free commercial use).
-// 960x540 is plenty for the hearth box. Cached in memory after first fetch; until cached, Range requests are proxied
-// straight to Pexels so the first frame never waits on the full download. /fire.jpg is a still of the same clip (instant poster).
-const FIRE_SRC=process.env.FIRE_VIDEO_URL||"https://videos.pexels.com/video-files/35042279/14844509_960_540_30fps.mp4";
-const POSTER_SRC="https://images.pexels.com/videos/35042279/burning-cozy-fire-fireplace-35042279.jpeg?auto=compress&cs=tinysrgb&w=960";
-const cache={};const loading={};
-function grab(key,url){if(cache[key])return Promise.resolve(cache[key]);if(!loading[key])loading[key]=fetch(url).then(r=>{if(!r.ok)throw new Error(key+" "+r.status);return r.arrayBuffer()}).then(b=>cache[key]=Buffer.from(b)).finally(()=>delete loading[key]);return loading[key]}
-grab("mp4",FIRE_SRC).catch(e=>console.error("fire prefetch",e.message));grab("jpg",POSTER_SRC).catch(e=>console.error("poster prefetch",e.message));
+// Media: the fireplace clip (Pexels #35042279, free commercial use) plus Rustic Leaf's own photos and videos from
+// rusticleafllc.com/assets. Each is fetched once and kept in memory; until cached, requests pass straight through
+// (Range supported) so nothing waits on a full download. Only names listed here are served.
+const RL="https://rusticleafllc.com/assets/";
+const MEDIA={
+ "fire.mp4":"https://videos.pexels.com/video-files/35042279/14844509_960_540_30fps.mp4",
+ "fire.jpg":"https://images.pexels.com/videos/35042279/burning-cozy-fire-fireplace-35042279.jpeg?auto=compress&cs=tinysrgb&w=960"};
+for(const f of ["old-fashioned-hero.mp4","old-fashioned-loop.mp4","old-fashioned-still.webp","old-fashioned-poster.webp","home-hero.mp4","home-hero-still.webp",
+ "spa-chair.mp4","spa-chair-still.webp","shoe-shine.mp4","shoe-shine-still.webp","humidor.webp","theater.webp","storefront-dusk-visit.webp",
+ "membership-handshake.webp","hero-lounge.webp","product-cap-1.webp","product-golfballs-1.webp","logo-lockup-gold-260.webp",
+ "logo-monogram-gold-40.png","logo-wordmark-gold-18.png","og-share.jpg"])MEDIA[f]=RL+f;
+const TYPE_OF=n=>({mp4:"video/mp4",jpg:"image/jpeg",webp:"image/webp",png:"image/png"})[n.split(".").pop()]||"application/octet-stream";
+const cache={},loading={};
+function grab(n){if(cache[n])return Promise.resolve(cache[n]);if(!loading[n])loading[n]=fetch(MEDIA[n]).then(r=>{if(!r.ok)throw new Error(n+" "+r.status);return r.arrayBuffer()}).then(b=>cache[n]=Buffer.from(b)).finally(()=>delete loading[n]);return loading[n]}
+for(const n of ["fire.mp4","fire.jpg","old-fashioned-hero.mp4","old-fashioned-poster.webp"])grab(n).catch(e=>console.error("prefetch",e.message));
 const MEDIA_H={"Accept-Ranges":"bytes","Cache-Control":"public, max-age=604800","Access-Control-Allow-Origin":"*"};
-async function serveFire(req,res){const b=cache.mp4,range=req.headers.range||"";
- if(!b){grab("mp4",FIRE_SRC).catch(()=>{});try{const up=await fetch(FIRE_SRC,{headers:range?{Range:range}:{}});const h={...MEDIA_H,"Content-Type":"video/mp4"};
+async function serveMedia(n,req,res){const b=cache[n],range=req.headers.range||"",h={...MEDIA_H,"Content-Type":TYPE_OF(n)};
+ if(!b){grab(n).catch(()=>{});try{const up=await fetch(MEDIA[n],{headers:range?{Range:range}:{}});
    for(const k of ["content-length","content-range"]){const v=up.headers.get(k);if(v)h[k]=v}res.writeHead(up.status,h);
    if(req.method==="HEAD")return res.end();const rd=up.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;res.write(value)}return res.end()}catch(e){res.writeHead(502);return res.end()}}
- const h={...MEDIA_H,"Content-Type":"video/mp4"},r=/bytes=(\d*)-(\d*)/.exec(range);
+ const r=/bytes=(\d*)-(\d*)/.exec(range);
  if(r){const start=r[1]?+r[1]:0,end=r[2]?Math.min(+r[2],b.length-1):b.length-1;if(start>=b.length){res.writeHead(416,{"Content-Range":`bytes */${b.length}`});return res.end()}
   res.writeHead(206,{...h,"Content-Range":`bytes ${start}-${end}/${b.length}`,"Content-Length":end-start+1});return res.end(req.method==="HEAD"?undefined:b.subarray(start,end+1))}
  res.writeHead(200,{...h,"Content-Length":b.length});res.end(req.method==="HEAD"?undefined:b)}
-async function servePoster(req,res){try{const b=await grab("jpg",POSTER_SRC);res.writeHead(200,{...MEDIA_H,"Content-Type":"image/jpeg","Content-Length":b.length});res.end(b)}catch(e){res.writeHead(502);res.end()}}
 const server=http.createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,"http://x"),p=u.pathname,m=req.method;
-  if(p==="/fire.mp4"&&(m==="GET"||m==="HEAD"))return serveFire(req,res);
-  if(p==="/fire.jpg"&&m==="GET")return servePoster(req,res);
+  if((m==="GET"||m==="HEAD")&&(p==="/fire.mp4"||p==="/fire.jpg"))return serveMedia(p.slice(1),req,res);
+  if((m==="GET"||m==="HEAD")&&p.startsWith("/media/")&&MEDIA[p.slice(7)])return serveMedia(p.slice(7),req,res);
   if(m==="OPTIONS")return send(res,204,undefined,req);
   if(m==="GET"&&STATIC[p]){const f=path.join(__dirname,STATIC[p]);res.writeHead(200,{"Content-Type":TYPES[f.split(".").pop()]});return fs.createReadStream(f).pipe(res)}
   if(p==="/health")return send(res,200,{ok:true,db:!!pool},req);
